@@ -1,0 +1,810 @@
+{
+  "id": "make-a-location-map",
+  "order": 6,
+  "minutes": 30,
+  "title": {
+    "en": "Where is this district?",
+    "tr": "Bu ilçe nerede?"
+  },
+  "summary": {
+    "en": "A location map, made by hand from start to finish: main map, locator map, title, legend, scale bar, north arrow and PDF.",
+    "tr": "Baştan sona elle hazırlanan bir lokasyon haritası: ana harita, konum haritası, başlık, lejant, ölçek çubuğu, kuzey oku ve PDF."
+  },
+  "video": "",
+  "files": [
+    "region",
+    "districts",
+    "countries"
+  ],
+  "setup": [
+    {
+      "layer": "countries",
+      "color": "#E9E4D8",
+      "label": "country",
+      "size": 9,
+      "hidden": true,
+      "only": "turkiye"
+    },
+    {
+      "layer": "region",
+      "raster": true,
+      "active": true,
+      "classes": [
+        [
+          200,
+          "#7FB37A",
+          "0 - 200 m"
+        ],
+        [
+          500,
+          "#C5D89B",
+          "200 - 500 m"
+        ],
+        [
+          1000,
+          "#F1E3A9",
+          "500 - 1000 m"
+        ],
+        [
+          1500,
+          "#D3A56C",
+          "1000 - 1500 m"
+        ],
+        [
+          3000,
+          "#9C6644",
+          "> 1500 m"
+        ]
+      ],
+      "name": {
+        "en": "Elevation",
+        "tr": "Yükseklik"
+      }
+    },
+    {
+      "layer": "districts",
+      "line": "#3B2F2F",
+      "label": "name",
+      "size": 10,
+      "name": {
+        "en": "Districts",
+        "tr": "İlçeler"
+      },
+      "zoom": "\"{word:name}\" = '{word:odemis}'"
+    }
+  ],
+  "words": {
+    "region": {
+      "en": "region",
+      "tr": "bolge"
+    },
+    "districts": {
+      "en": "districts",
+      "tr": "ilceler"
+    },
+    "countries": {
+      "en": "countries",
+      "tr": "ulkeler"
+    },
+    "name": {
+      "en": "name",
+      "tr": "ad"
+    },
+    "country": {
+      "en": "name",
+      "tr": "ad"
+    },
+    "odemis": {
+      "en": "Ödemiş",
+      "tr": "Ödemiş"
+    },
+    "turkiye": {
+      "en": "Türkiye",
+      "tr": "Türkiye"
+    }
+  },
+  "steps": [
+    {
+      "section": {
+        "en": "Page",
+        "tr": "Sayfa"
+      },
+      "title": {
+        "en": "The question",
+        "tr": "Soru"
+      },
+      "text": {
+        "en": "A report is about Ödemiş, a district in western Türkiye. Someone who has never heard of it asks: where is it?\n\nOne map cannot answer that. Seen from close up, the surroundings are missing. Seen from far away, the district disappears. A **location map** shows both: a large main map and a small map that tells where it is.\n\nReports, theses and papers often start with one.",
+        "tr": "Bir rapor Ödemiş'i anlatıyor. Adını hiç duymamış biri soruyor: Nerede bu ilçe?\n\nTek harita buna yetmez. Yakından bakınca çevresi görünmez, uzaktan bakınca ilçe kaybolur. **Lokasyon haritası** ikisini birden gösterir: büyük bir ana harita ve yerini anlatan küçük bir harita.\n\nRaporlar, tezler ve makaleler çoğu zaman böyle bir haritayla başlar."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Open a page",
+        "tr": "Sayfa açma"
+      },
+      "text": {
+        "en": "The main window is for working, a **print layout** is for the finished page.\n\nPress {action:mActionNewPrintLayout}, write a name such as `Odemis` and press OK. A new window opens and this panel moves into it.",
+        "tr": "Ana pencere çalışmak içindir, bitmiş sayfa **sayfa düzeninde** hazırlanır.\n\n{action:mActionNewPrintLayout} düğmesine basılır, `Odemis` gibi bir ad yazılır, Tamam'a basılır. Yeni bir pencere açılır, bu panel de oraya geçer."
+      },
+      "hint": {
+        "en": "It is also in the Project menu.",
+        "tr": "Proje menüsünde de vardır."
+      },
+      "targets": [
+        {
+          "type": "layout_name",
+          "field": "text"
+        },
+        {
+          "type": "layout_name",
+          "field": "ok"
+        },
+        {
+          "type": "action",
+          "name": "mActionNewPrintLayout"
+        }
+      ],
+      "check": {
+        "type": "layout_open"
+      },
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Place the main map",
+        "tr": "Ana haritayı yerleştirme"
+      },
+      "text": {
+        "en": "Choose {tool:map} and draw a rectangle over the framed area of the page: hold the left button, drag, release.\n\nThe page shows what the main window shows at that moment.",
+        "tr": "{tool:map} seçilir ve sayfada çerçeveli alana bir dikdörtgen çizilir: sol tuş basılı tutulur, sürüklenir, bırakılır.\n\nSayfaya, ana pencerede o an ne görünüyorsa o gelir."
+      },
+      "hint": {
+        "en": "The map should cover most of the page.",
+        "tr": "Harita sayfanın büyük bölümünü kaplamalı."
+      },
+      "targets": [
+        {
+          "type": "layout_tool",
+          "item": "map"
+        },
+        {
+          "type": "layout_page",
+          "page": [
+            10,
+            25,
+            287,
+            200
+          ]
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "main",
+        "layer": "region"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Lock it",
+        "tr": "Kilitleme"
+      },
+      "text": {
+        "en": "The map on the page is still tied to the main window: switch a layer off there and it disappears here too.\n\nIn the item properties tick {qgis:QgsLayoutMapWidgetBase|Lock layers}. From now on this map keeps its layers.",
+        "tr": "Sayfadaki harita hâlâ ana pencereye bağlı: orada kapatılan katman buradan da kaybolur.\n\nÖğe özelliklerinde {qgis:QgsLayoutMapWidgetBase|Lock layers} işaretlenir. Bu harita artık kendi katmanlarını korur."
+      },
+      "hint": {
+        "en": "If the box is not visible, click the map on the page and scroll down in the properties.",
+        "tr": "Kutu görünmüyorsa sayfadaki haritaya tıklanır ve özelliklerde aşağı inilir."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "main",
+          "property": "mKeepLayerListCheckBox",
+          "checked": true
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "locked",
+        "layer": "region"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "section": {
+        "en": "Locator map",
+        "tr": "Konum haritası"
+      },
+      "title": {
+        "en": "Prepare the small map",
+        "tr": "Küçük haritayı hazırlama"
+      },
+      "text": {
+        "en": "Back in the main window. The small map needs different layers.\n\nIn {dock:Layers} tick **{word:countries}** and untick the other two. The page will not change, because its map is locked.",
+        "tr": "Ana pencereye dönüldü. Küçük harita için başka katmanlar gerekir.\n\n{dock:Layers} panelinde **{word:countries}** işaretlenir, diğer ikisinin işareti kaldırılır. Sayfadaki harita kilitli olduğu için değişmez."
+      },
+      "hint": {
+        "en": "The boxes are to the left of the layer names.",
+        "tr": "Kutular katman adlarının solundadır."
+      },
+      "targets": [
+        {
+          "type": "layer",
+          "layer": "countries"
+        }
+      ],
+      "check": {
+        "type": "layers_shown",
+        "shown": [
+          "countries"
+        ],
+        "hidden": [
+          "region",
+          "districts"
+        ]
+      },
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Zoom out",
+        "tr": "Uzaklaşma"
+      },
+      "text": {
+        "en": "Zoom out with the mouse wheel until the whole of Türkiye fits in the window. A reader should recognise the shape at a glance.",
+        "tr": "Fare tekerleğiyle, Türkiye'nin tamamı pencereye sığana kadar uzaklaşılır. Okuyan kişi şekli bir bakışta tanımalı."
+      },
+      "hint": {
+        "en": "Turn the wheel towards you. If Türkiye looks small, turn it back a little.",
+        "tr": "Tekerlek kendine doğru çevrilir. Türkiye küçük kaldıysa biraz geri çevrilir."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "country_view",
+        "box": [
+          27,
+          36.5,
+          44,
+          41.5
+        ],
+        "max_width": 46
+      },
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Place the small map",
+        "tr": "Küçük haritayı yerleştirme"
+      },
+      "text": {
+        "en": "In the page window again. Choose {tool:map} and draw a **small** rectangle in the framed corner.",
+        "tr": "Yeniden sayfa penceresi. {tool:map} seçilir ve çerçeveli köşeye **küçük** bir dikdörtgen çizilir."
+      },
+      "hint": {
+        "en": "It must be much smaller than the main map.",
+        "tr": "Ana haritadan çok daha küçük olmalı."
+      },
+      "targets": [
+        {
+          "type": "layout_tool",
+          "item": "map"
+        },
+        {
+          "type": "layout_page",
+          "page": [
+            212,
+            30,
+            282,
+            75
+          ]
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "inset",
+        "layer": "countries"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Lock this one too",
+        "tr": "Bunu da kilitleme"
+      },
+      "text": {
+        "en": "The same box as before: {qgis:QgsLayoutMapWidgetBase|Lock layers}. Without it, the small map would change as soon as the layers are switched back.",
+        "tr": "Önceki kutunun aynısı: {qgis:QgsLayoutMapWidgetBase|Lock layers}. İşaretlenmezse, katmanlar eski haline dönünce küçük harita da değişir."
+      },
+      "hint": {
+        "en": "The new map is already selected on the page.",
+        "tr": "Yeni harita sayfada zaten seçili."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "inset",
+          "property": "mKeepLayerListCheckBox",
+          "checked": true
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "inset_locked",
+        "layer": "countries"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Join the two maps",
+        "tr": "İki haritayı bağlama"
+      },
+      "text": {
+        "en": "The small map does not yet say where the main map is. An **overview** draws the area of one map onto another.\n\nOpen {qgis:QgsLayoutMapWidgetBase|Overviews} in the properties of the small map, press the plus button and choose the main map as {qgis:QgsLayoutMapWidgetBase|Map frame}.",
+        "tr": "Küçük harita henüz ana haritanın yerini söylemiyor. **Genel görünüm**, bir haritanın kapladığı alanı diğerinin üstüne çizer.\n\nKüçük haritanın özelliklerinde {qgis:QgsLayoutMapWidgetBase|Overviews} bölümü açılır, artı düğmesine basılır ve {qgis:QgsLayoutMapWidgetBase|Map frame} olarak ana harita seçilir."
+      },
+      "hint": {
+        "en": "The main map is the first one that was added.",
+        "tr": "Ana harita ilk eklenendir."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "inset",
+          "property": "mAddOverviewPushButton",
+          "has_overview": true
+        },
+        {
+          "type": "layout_property",
+          "part": "inset",
+          "property": "mOverviewFrameMapComboBox",
+          "holds_main": true
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "overview"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Make the box stand out",
+        "tr": "Kutuyu belirginleştirme"
+      },
+      "text": {
+        "en": "The box that shows the place is there, but pale. On a small map it is easily missed.\n\nPress the framed style button of the overview and choose **outline red** in the list: a thick red line that hides nothing.",
+        "tr": "Yeri gösteren kutu haritada, ama rengi soluk. Küçük haritada gözden kaçar.\n\nGenel görünümün çerçeveli stil düğmesine basılır, listeden **outline red** seçilir: altını kapatmayan kalın kırmızı bir çizgi."
+      },
+      "hint": {
+        "en": "The names are under the small pictures. outline red is an empty square with a red edge.",
+        "tr": "Adlar küçük resimlerin altında yazar. outline red, içi boş ve kenarı kırmızı kare."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "inset",
+          "property": "viewSymbols",
+          "opened_by": "mOverviewFrameStyleButton",
+          "symbol": "outline red"
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "overview_strong"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "The red box",
+        "tr": "Kırmızı kutu"
+      },
+      "text": {
+        "en": "If the main map is moved a little to the east, what happens to the red box?",
+        "tr": "Ana harita biraz doğuya kaydırılırsa kırmızı kutuya ne olur?"
+      },
+      "hint": {
+        "en": "The box was not drawn by hand.",
+        "tr": "Kutu elle çizilmedi."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "It stays, it has to be drawn again",
+            "tr": "Yerinde kalır, yeniden çizilmesi gerekir",
+            "why": {
+              "en": "That would be true for a rectangle drawn by hand. This one is linked to the main map.",
+              "tr": "Elle çizilmiş bir dikdörtgen için doğru olurdu. Bu ise ana haritaya bağlı."
+            }
+          },
+          {
+            "en": "It moves with it",
+            "tr": "Onunla birlikte kayar"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. That is why an overview is better than a hand-drawn rectangle: it cannot show the wrong place.",
+          "tr": "Doğru. Genel görünüm bu yüzden elle çizilen dikdörtgenden iyidir, yanlış yeri gösteremez."
+        }
+      },
+      "window": "layout"
+    },
+    {
+      "title": {
+        "en": "Give it a frame",
+        "tr": "Çerçeve ekleme"
+      },
+      "text": {
+        "en": "The small map lies on top of the main map and the two run into each other. Tick {qgis:QgsLayoutItemWidgetBase|Frame} in its properties.",
+        "tr": "Küçük harita ana haritanın üstünde duruyor, ikisi birbirine karışıyor. Özelliklerinde {qgis:QgsLayoutItemWidgetBase|Frame} işaretlenir."
+      },
+      "hint": {
+        "en": "If the small map is not selected, click it first. The box is below the overviews.",
+        "tr": "Küçük harita seçili değilse önce ona tıklanır. Kutu, genel görünümlerin altındadır."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "inset",
+          "property": "mFrameGroupBox",
+          "checked": true
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "framed"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "section": {
+        "en": "What every map needs",
+        "tr": "Her haritada olması gerekenler"
+      },
+      "title": {
+        "en": "Write a title",
+        "tr": "Başlık yazma"
+      },
+      "text": {
+        "en": "Choose {tool:label} and draw a box above the map. In the properties, replace the sample text with a title that says what and where:\n\n`Ödemiş, İzmir`\n\nThe lesson goes on when the whole title is written.",
+        "tr": "{tool:label} seçilir ve haritanın üstüne bir kutu çizilir. Özelliklerdeki örnek yazının yerine neyi ve nereyi anlatan bir başlık yazılır:\n\n`Ödemiş, İzmir`\n\nBaşlık tamamen yazılınca ders ilerler."
+      },
+      "hint": {
+        "en": "If the text box is not visible, click the title on the page.",
+        "tr": "Yazı kutusu görünmüyorsa sayfadaki başlığa tıklanır."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "text",
+          "property": "mTextEdit"
+        },
+        {
+          "type": "layout_tool",
+          "item": "label"
+        },
+        {
+          "type": "layout_page",
+          "page": [
+            10,
+            8,
+            200,
+            22
+          ]
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "text",
+        "contains": [
+          "odemis",
+          "izmir"
+        ],
+        "settle": true
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Make it readable",
+        "tr": "Başlığı büyütme"
+      },
+      "text": {
+        "en": "The title is what is read first, so it is the largest text on the page. Press the framed font button in the properties. In the panel that opens, set the framed **size** to **20**.",
+        "tr": "Sayfada ilk okunan yer başlıktır, bu yüzden en büyük yazı odur. Özelliklerde çerçeveli yazı tipi düğmesine basılır. Açılan panelde çerçeveli **boyut** kutusuna **20** yazılır."
+      },
+      "hint": {
+        "en": "The back arrow at the top of the font panel returns to the properties.",
+        "tr": "Yazı tipi panelinin üstündeki geri oku özelliklere döndürür."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "text",
+          "property": "mFontSizeSpinBox",
+          "opened_by": "mFontButton"
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "large_text",
+        "size": 16
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Add a legend",
+        "tr": "Lejant ekleme"
+      },
+      "text": {
+        "en": "Choose {tool:legend} and draw it in the framed area, where it hides nothing important.\n\n**A legend belongs to a map.** In its properties, {qgis:QgsLayoutLegendWidgetBase|Map} must be the main map, otherwise it lists the layers of the main window: countries instead of elevations.",
+        "tr": "{tool:legend} seçilir ve önemli bir yeri kapatmayan çerçeveli alana çizilir.\n\n**Lejant bir haritaya aittir.** Özelliklerinde {qgis:QgsLayoutLegendWidgetBase|Map} olarak ana harita seçili olmalı. Yoksa ana penceredeki katmanları listeler: yükseklik yerine ülkeleri."
+      },
+      "hint": {
+        "en": "Choose the main map in the box at the top of the properties.",
+        "tr": "Özelliklerin en üstündeki kutudan ana harita seçilir."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "legend",
+          "property": "mMapComboBox",
+          "holds_main": true
+        },
+        {
+          "type": "layout_tool",
+          "item": "legend"
+        },
+        {
+          "type": "layout_page",
+          "page": [
+            15,
+            126,
+            56,
+            184
+          ]
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "legend",
+        "layer": "region"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Add a scale bar",
+        "tr": "Ölçek çubuğu ekleme"
+      },
+      "text": {
+        "en": "Choose {tool:scalebar} and draw it in the framed area at the bottom. It also belongs to a map. Here too the main map must be chosen, because the small map has a completely different scale.",
+        "tr": "{tool:scalebar} seçilir ve alttaki çerçeveli alana çizilir. O da bir haritaya aittir. Burada da ana harita seçili olmalı, çünkü küçük haritanın ölçeği bambaşka."
+      },
+      "hint": {
+        "en": "The map is chosen at the top of the properties.",
+        "tr": "Harita, özelliklerin en üstünden seçilir."
+      },
+      "targets": [
+        {
+          "type": "layout_property",
+          "part": "scalebar",
+          "property": "mMapItemComboBox",
+          "holds_main": true
+        },
+        {
+          "type": "layout_tool",
+          "item": "scalebar"
+        },
+        {
+          "type": "layout_page",
+          "page": [
+            62,
+            184,
+            145,
+            197
+          ]
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "scalebar"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "title": {
+        "en": "Bar or number?",
+        "tr": "Çubuk mu, sayı mı?"
+      },
+      "text": {
+        "en": "The page is printed at half its size. Which one is still right, the text \"1:300 000\" or the scale bar?",
+        "tr": "Sayfa yarı boyutunda basıldı. Hangisi hâlâ doğru, \"1:300 000\" yazısı mı, ölçek çubuğu mu?"
+      },
+      "hint": {
+        "en": "Which of the two shrinks with the map?",
+        "tr": "İkisinden hangisi haritayla birlikte küçülür?"
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "The text",
+            "tr": "Yazı",
+            "why": {
+              "en": "The map is now half as large, but the text still says the same.",
+              "tr": "Harita yarıya indi ama yazı hâlâ aynı şeyi söylüyor."
+            }
+          },
+          {
+            "en": "The scale bar",
+            "tr": "Ölçek çubuğu"
+          },
+          {
+            "en": "Both",
+            "tr": "İkisi de",
+            "why": {
+              "en": "The text does not change when the page shrinks.",
+              "tr": "Sayfa küçülünce yazı değişmez."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. The bar shrinks with the map. For a map that will be put into a document or shown on a screen, a bar is the safe choice.",
+          "tr": "Doğru. Çubuk haritayla birlikte küçülür. Belgeye konacak veya ekranda gösterilecek haritada güvenli olan çubuktur."
+        }
+      },
+      "window": "layout"
+    },
+    {
+      "title": {
+        "en": "Add a north arrow",
+        "tr": "Kuzey oku ekleme"
+      },
+      "text": {
+        "en": "Choose {tool:arrow} and draw a small box at the top left of the map.\n\nNorth is at the top on most maps. The arrow confirms it, and it is needed when a map is turned.",
+        "tr": "{tool:arrow} seçilir ve haritanın sol üstüne küçük bir kutu çizilir.\n\nÇoğu haritada kuzey yukarıdadır. Ok bunu doğrular, harita döndürülmüşse şarttır."
+      },
+      "hint": {
+        "en": "It is among the other add buttons on the left.",
+        "tr": "Soldaki diğer ekleme düğmelerinin arasındadır."
+      },
+      "targets": [
+        {
+          "type": "layout_tool",
+          "item": "arrow"
+        },
+        {
+          "type": "layout_page",
+          "page": [
+            15,
+            30,
+            30,
+            50
+          ]
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "arrow"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "section": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "title": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "text": {
+        "en": "There is no frame this time.\n\nA map also says where its data comes from. Here: elevations from Copernicus, district boundaries from OpenStreetMap, countries from Natural Earth. Add a second label at the bottom with this text:\n\n`Copernicus DEM GLO-30, OpenStreetMap, Natural Earth`",
+        "tr": "Bu kez çerçeve yok.\n\nHarita, verisinin nereden geldiğini de söyler. Burada yükseklik Copernicus'tan, ilçe sınırları OpenStreetMap'ten, ülkeler Natural Earth'ten. Alta şu yazıyla ikinci bir etiket eklenir:\n\n`Copernicus DEM GLO-30, OpenStreetMap, Natural Earth`"
+      },
+      "hint": {
+        "en": "The same button as for the title: {tool:label}.",
+        "tr": "Başlıktaki düğmenin aynısı: {tool:label}."
+      },
+      "targets": [],
+      "check": {
+        "type": "layout",
+        "part": "text",
+        "contains": [
+          "copernicus",
+          "openstreetmap",
+          "natural"
+        ],
+        "settle": true
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "section": {
+        "en": "Sharing",
+        "tr": "Paylaşma"
+      },
+      "title": {
+        "en": "Save as PDF",
+        "tr": "PDF olarak kaydetme"
+      },
+      "text": {
+        "en": "Press the framed button, choose a folder and a name, and save. The options that follow can stay as they are.\n\nIn a PDF, lines and text stay sharp at any size.",
+        "tr": "Çerçeveli düğmeye basılır, klasör ve ad seçilip kaydedilir. Ardından gelen seçenekler olduğu gibi kalabilir.\n\nPDF'te çizgiler ve yazılar her boyutta net kalır."
+      },
+      "hint": {
+        "en": "It is also in the first menu of this window.",
+        "tr": "Bu pencerenin ilk menüsünde de vardır."
+      },
+      "targets": [
+        {
+          "type": "layout_button",
+          "press": "mActionExportAsPDF"
+        }
+      ],
+      "check": {
+        "type": "layout",
+        "part": "pdf"
+      },
+      "window": "layout",
+      "timed": true
+    },
+    {
+      "section": {
+        "en": "Summary",
+        "tr": "Özet"
+      },
+      "title": {
+        "en": "What to remember",
+        "tr": "Akılda kalacaklar"
+      },
+      "text": {
+        "en": "**Two scales:** the main map shows the place, the small map shows where it is\n**Lock layers:** otherwise the page follows the main window\n**Overview:** links the small map to the main map\n**Legend and scale bar:** belong to a map, check which one\n**Source:** always on the page\n\nTime spent making this map: {time:make-a-location-map}\n\nThe next lesson makes a location map of the same district with a plugin and compares the time.",
+        "tr": "**İki ölçek:** ana harita yeri, küçük harita nerede olduğunu gösterir\n**Katmanları kilitleme:** yoksa sayfa ana pencereyi izler\n**Genel görünüm:** küçük haritayı ana haritaya bağlar\n**Lejant ve ölçek çubuğu:** bir haritaya aittir, hangisi olduğuna bakılır\n**Kaynak:** sayfada mutlaka yazar\n\nBu haritayı hazırlama süresi: {time:make-a-location-map}\n\nSonraki derste aynı ilçenin lokasyon haritası bir eklentiyle hazırlanacak ve süreler karşılaştırılacak."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      },
+      "window": "layout"
+    }
+  ]
+}

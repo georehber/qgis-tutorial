@@ -1,0 +1,922 @@
+{
+  "id": "colour-by-population",
+  "order": 3,
+  "minutes": 20,
+  "title": {
+    "en": "Where is the world crowded?",
+    "tr": "Dünyanın neresi kalabalık?"
+  },
+  "summary": {
+    "en": "Turn numbers into colours: classes, density, colour ramps and labels. The same data can give two very different maps.",
+    "tr": "Sayıları renge çevirme: sınıflar, yoğunluk, renk geçişi ve etiketler. Aynı veriden birbirine hiç benzemeyen iki harita çıkar."
+  },
+  "video": "",
+  "files": [
+    "countries"
+  ],
+  "setup": [
+    {
+      "layer": "countries",
+      "color": "#C9D8E6",
+      "active": true
+    }
+  ],
+  "words": {
+    "countries": {
+      "en": "countries",
+      "tr": "ulkeler"
+    },
+    "name": {
+      "en": "name",
+      "tr": "ad"
+    },
+    "continent": {
+      "en": "continent",
+      "tr": "kita"
+    },
+    "population": {
+      "en": "population",
+      "tr": "nufus"
+    },
+    "area": {
+      "en": "area_km2",
+      "tr": "alan_km2"
+    }
+  },
+  "steps": [
+    {
+      "section": {
+        "en": "First map",
+        "tr": "İlk harita"
+      },
+      "title": {
+        "en": "The question",
+        "tr": "Soru"
+      },
+      "text": {
+        "en": "Where in the world do people live close together? All countries have the same colour now, so the map says nothing about it.\n\nThe numbers are in the table: {word:population} and {word:area}. In this lesson they become colours.",
+        "tr": "Dünyada insanlar nerede sıkışık yaşıyor? Şu an bütün ülkeler aynı renkte, harita bunu söylemiyor.\n\nSayılar tabloda duruyor: {word:population} ve {word:area}. Bu derste renge dönüşecekler."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Open the styling panel",
+        "tr": "Biçimlendirme panelini açma"
+      },
+      "text": {
+        "en": "Click the framed button at the top of the {dock:Layers} panel. The {dock:LayerStyling} panel opens.\n\nEverything about the look of a layer is set there, and the map changes at once.",
+        "tr": "{dock:Layers} panelinin üstündeki çerçeveli düğmeye basılır. {dock:LayerStyling} paneli açılır.\n\nKatmanın görünümüyle ilgili her şey burada ayarlanır, harita hemen değişir."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is F7.",
+        "tr": "Klavye kısayolu F7."
+      },
+      "targets": [
+        {
+          "type": "style_button",
+          "dock": "LayerStyling"
+        },
+        {
+          "type": "menu",
+          "item": "panel:LayerStyling"
+        }
+      ],
+      "check": {
+        "type": "dock",
+        "name": "LayerStyling",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "Choose the kind of map",
+        "tr": "Harita türünü seçme"
+      },
+      "text": {
+        "en": "Open the framed list and choose **{renderer:graduatedSymbol}**.\n\nIt divides a number into classes and gives each class a colour. The countries disappear for now because there are no classes yet.",
+        "tr": "Çerçeveli liste açılıp **{renderer:graduatedSymbol}** seçilir.\n\nBu tür, bir sayıyı sınıflara ayırıp her sınıfa bir renk verir. Henüz sınıf olmadığı için ülkeler şimdilik kaybolur."
+      },
+      "hint": {
+        "en": "The list is at the top of the styling panel.",
+        "tr": "Liste, biçimlendirme panelinin en üstünde."
+      },
+      "targets": [
+        {
+          "type": "style",
+          "widget": "tab",
+          "row": 0
+        },
+        {
+          "type": "style",
+          "widget": "cboRenderers"
+        },
+        {
+          "type": "style_button",
+          "dock": "LayerStyling"
+        }
+      ],
+      "check": {
+        "type": "renderer",
+        "layer": "countries",
+        "kind": "graduatedSymbol"
+      }
+    },
+    {
+      "title": {
+        "en": "Colour by population",
+        "tr": "Nüfusa göre renklendirme"
+      },
+      "text": {
+        "en": "Choose {word:population} in the value box. Set the method to **{method:EqualInterval}** and the number of classes to **5**, then press the framed button.\n\nThis method cuts the range between the smallest and the largest number into five equal steps.",
+        "tr": "Değer kutusunda {word:population} seçilir. Yöntem **{method:EqualInterval}**, sınıf sayısı **5** yapılır, sonra çerçeveli düğmeye basılır.\n\nBu yöntem, en küçük ile en büyük sayının arasını beş eşit adıma böler."
+      },
+      "hint": {
+        "en": "The arrow at the end of the value box lists the fields.",
+        "tr": "Değer kutusunun ucundaki ok alanları listeler."
+      },
+      "targets": [
+        {
+          "type": "style",
+          "widget": "tab",
+          "row": 0
+        },
+        {
+          "type": "style",
+          "widget": "value",
+          "filled": true
+        },
+        {
+          "type": "style",
+          "widget": "cboGraduatedMode",
+          "data": "EqualInterval"
+        },
+        {
+          "type": "style",
+          "widget": "spinGraduatedClasses",
+          "number": 5
+        },
+        {
+          "type": "style",
+          "widget": "btnGraduatedClassify"
+        },
+        {
+          "type": "style_button",
+          "dock": "LayerStyling"
+        }
+      ],
+      "check": {
+        "type": "graduated",
+        "layer": "countries",
+        "expression": "\"{word:population}\"",
+        "classes": 5,
+        "method": "EqualInterval"
+      }
+    },
+    {
+      "section": {
+        "en": "Classes",
+        "tr": "Sınıflar"
+      },
+      "title": {
+        "en": "Why is it nearly one colour?",
+        "tr": "Neden neredeyse tek renk?"
+      },
+      "text": {
+        "en": "174 of the 177 countries are in the same class. The numbers are not wrong. What happened?",
+        "tr": "177 ülkenin 174'ü aynı sınıfa düştü. Sayılarda hata yok. Peki ne oldu?"
+      },
+      "hint": {
+        "en": "Read the limits of the classes in the panel. The method is {method:EqualInterval}.",
+        "tr": "Paneldeki sınıf sınırları okunur. Yöntem: {method:EqualInterval}."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Two very large countries stretch the scale",
+            "tr": "Çok büyük iki ülke ölçeği uzattı"
+          },
+          {
+            "en": "Most countries have the same population",
+            "tr": "Çoğu ülkenin nüfusu aynı",
+            "why": {
+              "en": "They range from a few thousand to more than 200 million, all inside the first class.",
+              "tr": "Birkaç binden 200 milyonun üstüne kadar değişiyorlar, hepsi ilk sınıfın içinde kaldı."
+            }
+          },
+          {
+            "en": "There are too few colours",
+            "tr": "Renk sayısı az",
+            "why": {
+              "en": "More classes help little. With equal steps, most of them would stay empty.",
+              "tr": "Sınıf artırmak pek işe yaramaz. Eşit adımlarda çoğu boş kalır."
+            }
+          }
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Right. China and India are near 1.4 billion. Equal steps up to that number are about 280 million wide, and almost every country fits into the first one.",
+          "tr": "Doğru. Çin ve Hindistan 1,4 milyara yakın. O sayıya kadar eşit adımların her biri yaklaşık 280 milyon genişliğinde, neredeyse bütün ülkeler ilkine sığıyor."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Change the method",
+        "tr": "Yöntemi değiştirme"
+      },
+      "text": {
+        "en": "Choose **{method:Quantile}** in the framed list. Now every class holds about the same number of countries.\n\nThe data is the same, the map is completely different. The class method is a decision of the map maker.",
+        "tr": "Çerçeveli listeden **{method:Quantile}** seçilir. Artık her sınıfta yaklaşık aynı sayıda ülke var.\n\nVeri aynı, harita bambaşka. Sınıflama yöntemi haritayı yapanın kararıdır."
+      },
+      "hint": {
+        "en": "If the classes do not change, press the classify button again.",
+        "tr": "Sınıflar değişmezse sınıflandırma düğmesine yeniden basılır."
+      },
+      "targets": [
+        {
+          "type": "style",
+          "widget": "tab",
+          "row": 0
+        },
+        {
+          "type": "style",
+          "widget": "cboGraduatedMode",
+          "data": "Quantile"
+        },
+        {
+          "type": "style",
+          "widget": "btnGraduatedClassify"
+        },
+        {
+          "type": "style_button",
+          "dock": "LayerStyling"
+        }
+      ],
+      "check": {
+        "type": "graduated",
+        "layer": "countries",
+        "expression": "\"{word:population}\"",
+        "classes": 4,
+        "method": "Quantile"
+      }
+    },
+    {
+      "section": {
+        "en": "Density",
+        "tr": "Yoğunluk"
+      },
+      "title": {
+        "en": "Is Russia crowded?",
+        "tr": "Rusya kalabalık mı?"
+      },
+      "text": {
+        "en": "Russia is in the darkest class. Does that mean people live close together there?",
+        "tr": "Rusya en koyu sınıfta. Bu, orada insanların sıkışık yaşadığı anlamına gelir mi?"
+      },
+      "hint": {
+        "en": "Compare its size with Bangladesh, which has more people.",
+        "tr": "Nüfusu daha fazla olan Bangladeş'in büyüklüğüyle karşılaştırılır."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Yes, the class is the darkest",
+            "tr": "Evet, en koyu sınıfta",
+            "why": {
+              "en": "The colour shows how many people there are, not how close they live.",
+              "tr": "Renk insan sayısını gösteriyor, ne kadar sıkışık yaşadıklarını değil."
+            }
+          },
+          {
+            "en": "No, it is dark because its total is high",
+            "tr": "Hayır, toplamı yüksek olduğu için koyu"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. Russia has 144 million people on 17 million km². Bangladesh has 163 million on about 134 thousand km². A map of totals hides this difference.",
+          "tr": "Doğru. Rusya'da 144 milyon kişi 17 milyon km² üzerinde yaşıyor. Bangladeş'te 163 milyon kişi yaklaşık 134 bin km² üzerinde. Toplamların haritası bu farkı gizler."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Divide by area",
+        "tr": "Alana bölme"
+      },
+      "text": {
+        "en": "Click the framed **ε** button next to the value box. The expression window of the previous lesson opens with the population field in it. A division sign and the area are added:\n\n`\"{word:population}\" / \"{word:area}\"`\n\nPress OK, then the classify button. The result is people per square kilometre: **density**.",
+        "tr": "Değer kutusunun yanındaki çerçeveli **ε** düğmesine basılır. Önceki dersteki ifade penceresi, içinde nüfus alanıyla açılır. Yanına bölme işareti ve alan eklenir:\n\n`\"{word:population}\" / \"{word:area}\"`\n\nTamam'a, ardından sınıflandırma düğmesine basılır. Sonuç, kilometrekareye düşen kişi sayısı: **yoğunluk**."
+      },
+      "hint": {
+        "en": "The class limits change only after the classify button is pressed.",
+        "tr": "Sınıf sınırları ancak sınıflandırma düğmesine basılınca değişir."
+      },
+      "targets": [
+        {
+          "type": "build",
+          "window": "QgsExpressionBuilderDialogBase",
+          "parts": [
+            {
+              "field": "population",
+              "why": {
+                "en": "How many people live there.",
+                "tr": "Kaç kişi yaşadığı."
+              }
+            },
+            {
+              "key": "/",
+              "why": {
+                "en": "Divided by.",
+                "tr": "Bölü işareti."
+              }
+            },
+            {
+              "field": "area",
+              "why": {
+                "en": "The area in km². The result is people per km².",
+                "tr": "km² olarak alan. Sonuç, km² başına kişi."
+              }
+            }
+          ]
+        },
+        {
+          "type": "dialog",
+          "window": "QgsExpressionBuilderDialogBase",
+          "widget": "ok"
+        },
+        {
+          "type": "style",
+          "widget": "tab",
+          "row": 0
+        },
+        {
+          "type": "style",
+          "widget": "expression",
+          "holds": "/"
+        },
+        {
+          "type": "style",
+          "widget": "btnGraduatedClassify"
+        },
+        {
+          "type": "style_button",
+          "dock": "LayerStyling"
+        }
+      ],
+      "check": {
+        "type": "graduated",
+        "layer": "countries",
+        "expression": "\"{word:population}\" / \"{word:area}\"",
+        "classes": 4
+      }
+    },
+    {
+      "title": {
+        "en": "Russia again",
+        "tr": "Yeniden Rusya"
+      },
+      "text": {
+        "en": "Look at Russia, Canada and Australia on the new map. What changed?",
+        "tr": "Yeni haritada Rusya, Kanada ve Avustralya'ya bakılır. Ne değişti?"
+      },
+      "hint": {
+        "en": "The lightest class holds the lowest density.",
+        "tr": "En açık sınıf en düşük yoğunluğu gösterir."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "They stayed dark",
+            "tr": "Koyu kaldılar",
+            "why": {
+              "en": "Look again, they are among the lightest countries now.",
+              "tr": "Bir daha bakılır, artık en açık renkli ülkeler arasındalar."
+            }
+          },
+          {
+            "en": "They became light",
+            "tr": "Açık renge döndüler"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. Russia has about 8 people per km², Bangladesh about 1,200. For shaded areas, use a rate such as density, not a total. Totals are usually shown with symbols of different sizes.",
+          "tr": "Doğru. Rusya'da km² başına yaklaşık 8 kişi, Bangladeş'te yaklaşık 1.200 kişi var. Alanlar boyanırken toplam değil, yoğunluk gibi bir oran kullanılır. Toplamlar genellikle farklı büyüklükte simgelerle gösterilir."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Which colours?",
+        "tr": "Hangi renkler?"
+      },
+      "text": {
+        "en": "Which colours suit a map that goes from low to high?",
+        "tr": "Azdan çoğa giden bir haritaya hangi renkler uyar?"
+      },
+      "hint": {
+        "en": "Imagine the map without a legend.",
+        "tr": "Haritanın lejantsız olduğu düşünülür."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "A different bright colour for each class",
+            "tr": "Her sınıfa ayrı bir canlı renk",
+            "why": {
+              "en": "Red, green and blue have no order. The reader would have to look at the legend for every country.",
+              "tr": "Kırmızı, yeşil ve mavinin bir sırası yoktur. Okuyan her ülke için lejanta bakmak zorunda kalır."
+            }
+          },
+          {
+            "en": "One colour from light to dark",
+            "tr": "Açıktan koyuya tek renk"
+          },
+          {
+            "en": "The same colour for all classes",
+            "tr": "Bütün sınıflara aynı renk",
+            "why": {
+              "en": "Then the classes cannot be told apart.",
+              "tr": "O zaman sınıflar birbirinden ayırt edilemez."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. Darker is read as more, even without a legend. The colour ramp box in the panel has other ramps of this kind.",
+          "tr": "Doğru. Koyu renk, lejant olmasa bile daha çok diye okunur. Paneldeki renk geçişi kutusunda bu türden başka geçişler de var."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "Labels",
+        "tr": "Etiketler"
+      },
+      "title": {
+        "en": "Add the names",
+        "tr": "Adları ekleme"
+      },
+      "text": {
+        "en": "Click the labels tab on the left of the panel, choose **{qgis:QgsLabelingWidget|Single Labels}** in the list at the top, and {word:name} as the value.",
+        "tr": "Panelin solundaki etiket sekmesine tıklanır, üstteki listeden **{qgis:QgsLabelingWidget|Single Labels}**, değer olarak da {word:name} seçilir."
+      },
+      "hint": {
+        "en": "The labels tab is the second icon, the yellow one.",
+        "tr": "Etiket sekmesi ikinci simge, sarı olan."
+      },
+      "targets": [
+        {
+          "type": "style",
+          "widget": "tab",
+          "row": 1
+        },
+        {
+          "type": "style",
+          "widget": "mLabelModeComboBox",
+          "row": 1
+        },
+        {
+          "type": "style",
+          "widget": "value"
+        },
+        {
+          "type": "style_button",
+          "dock": "LayerStyling"
+        }
+      ],
+      "check": {
+        "type": "labels",
+        "layer": "countries",
+        "field": "name"
+      }
+    },
+    {
+      "title": {
+        "en": "Missing names",
+        "tr": "Eksik adlar"
+      },
+      "text": {
+        "en": "Some countries have no name on the map. Why?",
+        "tr": "Haritada bazı ülkelerin adı yok. Neden?"
+      },
+      "hint": {
+        "en": "Zoom in to Europe with the mouse wheel and look again.",
+        "tr": "Fare tekerleğiyle Avrupa'ya yakınlaşıp yeniden bakılır."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Their names are missing in the table",
+            "tr": "Adları tabloda yok",
+            "why": {
+              "en": "Every row has a name. They appear when the map is zoomed in.",
+              "tr": "Her satırda ad var. Yakınlaşınca görünüyorlar."
+            }
+          },
+          {
+            "en": "QGIS leaves out names that would overlap",
+            "tr": "QGIS üst üste binecek adları yazmaz"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. A readable map matters more than a complete one. As there is more room when zoomed in, more names appear.",
+          "tr": "Doğru. Haritanın okunması, her adın yazılmasından önemlidir. Yakınlaştıkça yer açılır, daha çok ad görünür."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Save the map",
+        "tr": "Haritayı kaydetme"
+      },
+      "text": {
+        "en": "Click {action:mActionSaveProject}. The classes, colours and labels are stored in the project. The data file does not change.",
+        "tr": "{action:mActionSaveProject} düğmesine basılır. Sınıflar, renkler ve etiketler projeye yazılır, veri dosyası değişmez."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+S.",
+        "tr": "Klavye kısayolu Ctrl+S."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionSaveProject"
+        }
+      ],
+      "check": {
+        "type": "project_saved"
+      }
+    },
+    {
+      "section": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "title": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "text": {
+        "en": "There is no frame this time.\n\nA continent is a name, not a number, so it has no low or high. Such fields are shown with **{renderer:categorizedSymbol}**, one separate colour for each value.\n\nColour the countries by {word:continent}.",
+        "tr": "Bu kez çerçeve yok.\n\nKıta bir sayı değil, bir ad. Azı çoğu olmaz. Böyle alanlar **{renderer:categorizedSymbol}** türüyle gösterilir, her değer ayrı bir renk alır.\n\nÜlkeler {word:continent} alanına göre renklendirilir."
+      },
+      "hint": {
+        "en": "First tab, the list at the top, then the value, then the classify button.",
+        "tr": "İlk sekme, en üstteki liste, sonra değer, sonra sınıflandırma düğmesi."
+      },
+      "targets": [],
+      "check": {
+        "type": "categorized",
+        "layer": "countries",
+        "field": "continent",
+        "classes": 7
+      }
+    },
+    {
+      "section": {
+        "en": "With a plugin",
+        "tr": "Eklentiyle"
+      },
+      "title": {
+        "en": "A plugin for the same job",
+        "tr": "Aynı işi yapan bir eklenti"
+      },
+      "text": {
+        "en": "**GeoRehber Turkey Population** makes density maps of Türkiye. It brings the boundaries of provinces and districts and the population of every year with it.\n\nIt is installed as in the first lesson: search, select, install. To go on without it, close the window and skip this step.",
+        "tr": "**GeoRehber Turkey Population**, Türkiye için yoğunluk haritası hazırlar. İl ve ilçe sınırları ile yılların nüfusu içinde gelir.\n\nİlk dersteki gibi kurulur: aranır, seçilir, yüklenir. Kurmadan devam etmek için pencere kapatılıp bu adım atlanır."
+      },
+      "hint": {
+        "en": "Top of the window: search box. List in the middle: GeoRehber Turkey Population. Bottom right: install button. If the list stays empty, check the internet connection.",
+        "tr": "Pencerenin üstünde arama kutusu, ortasında listede GeoRehber Turkey Population, sağ altında yükleme düğmesi. Liste boş kalıyorsa internet bağlantısına bakılır."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "widget": "leFilter",
+          "until": "georehber",
+          "note": {
+            "en": "Type **GeoRehber** in this box.",
+            "tr": "Bu kutuya **GeoRehber** yazılır."
+          }
+        },
+        {
+          "type": "plugin",
+          "text": "GeoRehber Turkey Population",
+          "note": {
+            "en": "Click this name in the list.",
+            "tr": "Listede bu ada tıklanır."
+          }
+        },
+        {
+          "type": "dialog",
+          "widget": "buttonInstall",
+          "note": {
+            "en": "Press the install button. It takes a few seconds.",
+            "tr": "Yükleme düğmesine basılır. Birkaç saniye sürer."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "plugin_installed",
+        "package": "georehber_turkey_population"
+      }
+    },
+    {
+      "needs": "georehber_turkey_population",
+      "title": {
+        "en": "Close the window",
+        "tr": "Pencereyi kapatma"
+      },
+      "text": {
+        "en": "The plugin is ready. Close the plugin window.",
+        "tr": "Eklenti hazır. Eklenti penceresi kapatılır."
+      },
+      "hint": {
+        "en": "The close button is at the bottom of the window.",
+        "tr": "Kapatma düğmesi pencerenin altında."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "widget": "close",
+          "note": {
+            "en": "Close the window with this button.",
+            "tr": "Pencere bu düğmeyle kapatılır."
+          }
+        }
+      ],
+      "check": {
+        "type": "plugins_open",
+        "visible": false
+      }
+    },
+    {
+      "needs": "georehber_turkey_population",
+      "title": {
+        "en": "Open the plugin",
+        "tr": "Eklentiyi açma"
+      },
+      "text": {
+        "en": "The plugin is in the **GeoRehber** menu at the top. Click the menu, then the framed line.",
+        "tr": "Eklenti üstteki **GeoRehber** menüsünde. Önce menüye, sonra çerçeveli satıra tıklanır."
+      },
+      "hint": {
+        "en": "The GeoRehber menu is in the menu bar at the top.",
+        "tr": "GeoRehber menüsü üstteki menü çubuğundadır."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "GeoRehberPopulationAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_dialog",
+        "package": "georehber_turkey_population"
+      }
+    },
+    {
+      "needs": "georehber_turkey_population",
+      "title": {
+        "en": "Level and year",
+        "tr": "Düzey ve yıl"
+      },
+      "text": {
+        "en": "Set the level to **Districts**, so that every district gets its own colour. All of them are ticked in the list.\n\nThe newest year is already chosen. A second year is only needed to show change.",
+        "tr": "Düzey **İlçeler** yapılır, böylece her ilçe kendi rengini alır. Listede hepsi işaretlidir.\n\nNüfus yılı olarak en yenisi seçili gelir. Karşılaştırma yılı yalnızca değişim haritası için gerekir."
+      },
+      "hint": {
+        "en": "The level is the first list on the left.",
+        "tr": "Düzey, soldaki ilk listedir."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "rb_ready",
+          "want": true,
+          "note": {
+            "en": "Choose the boundaries that come with the plugin.",
+            "tr": "Eklentiyle gelen hazır sınırlar seçilir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "level_combo",
+          "want": "districts",
+          "note": {
+            "en": "Choose **Districts** in this list.",
+            "tr": "Bu listeden **İlçeler** seçilir."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberPopulationAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_set",
+        "package": "georehber_turkey_population",
+        "values": {
+          "rb_ready": true,
+          "level_combo": "districts"
+        }
+      }
+    },
+    {
+      "needs": "georehber_turkey_population",
+      "title": {
+        "en": "Map settings",
+        "tr": "Haritanın ayarları"
+      },
+      "text": {
+        "en": "The same decisions as in this lesson, now as lists:\n\n**Shown:** population density, that is population divided by area\n**Classification:** the same number of places in each class\n**Colours:** set to yellow to red\n**Place names:** untick, hundreds of names would cover the map\n**Layout:** stays ticked, a finished page opens",
+        "tr": "Bu derste verilen kararlar, bu kez listelerde:\n\n**Gösterilen:** nüfus yoğunluğu, yani nüfus bölü alan\n**Sınıflandırma:** her sınıfta eşit sayıda yer\n**Renkler:** sarı kırmızı yapılır\n**Yer adları:** işareti kaldırılır, yüzlerce ad haritayı kapatır\n**Sayfa düzeni:** işaretli kalır, hazır sayfa açılır"
+      },
+      "hint": {
+        "en": "The frame shows the setting that is not right yet.",
+        "tr": "Çerçeve, henüz doğru olmayan ayarı gösterir."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "map_group",
+          "want": true,
+          "note": {
+            "en": "Tick this section.",
+            "tr": "Bu bölüm işaretlenir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "kind_combo",
+          "want": "density",
+          "note": {
+            "en": "Choose population density.",
+            "tr": "Nüfus yoğunluğu seçilir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "palette_combo",
+          "want": "warm",
+          "note": {
+            "en": "Choose yellow to red: light for few, dark for many.",
+            "tr": "Sarı kırmızı seçilir: açık renk az, koyu renk çok."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "labels_check",
+          "want": false,
+          "note": {
+            "en": "Untick it, the names would cover the map.",
+            "tr": "İşareti kaldırılır, adlar haritayı kapatır."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "layout_check",
+          "want": true,
+          "note": {
+            "en": "Tick it, the finished page opens.",
+            "tr": "İşaretlenir, hazır sayfa açılır."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberPopulationAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_set",
+        "package": "georehber_turkey_population",
+        "values": {
+          "map_group": true,
+          "kind_combo": "density",
+          "palette_combo": "warm",
+          "labels_check": false,
+          "layout_check": true
+        }
+      }
+    },
+    {
+      "needs": "georehber_turkey_population",
+      "title": {
+        "en": "Run it",
+        "tr": "Çalıştırma"
+      },
+      "text": {
+        "en": "The settings are ready. Press the framed **Run** button. The plugin joins population and boundaries, divides by area, forms the classes and opens the page.",
+        "tr": "Ayarlar tamam. Çerçeveli **Çalıştır** düğmesine basılır. Eklenti nüfusu sınırlarla birleştirir, alana böler, sınıfları oluşturur ve sayfayı açar."
+      },
+      "hint": {
+        "en": "The button is at the bottom of the plugin window. It takes a few seconds.",
+        "tr": "Düğme eklenti penceresinin altında. Birkaç saniye sürer."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_turkey_population",
+          "attr": "run_button"
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberPopulationAction"
+        }
+      ],
+      "check": {
+        "type": "layout_open"
+      }
+    },
+    {
+      "needs": "georehber_turkey_population",
+      "window": "layout",
+      "title": {
+        "en": "Read the result",
+        "tr": "Sonucu okuma"
+      },
+      "text": {
+        "en": "The province of Konya, in the middle of the south, has 2.3 million people. Yet most of its districts are in light colours. Why?",
+        "tr": "Haritanın orta güneyindeki Konya ilinin nüfusu 2,3 milyon. Yine de ilçelerinin çoğu açık renkte. Neden?"
+      },
+      "hint": {
+        "en": "The colour shows people per square kilometre.",
+        "tr": "Renk, kilometrekareye düşen kişi sayısını gösteriyor."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "The plugin left some people out",
+            "tr": "Eklenti nüfusun bir bölümünü almadı",
+            "why": {
+              "en": "All districts are included. The colour does not show the number of people.",
+              "tr": "Bütün ilçeler katıldı. Renk, kişi sayısını göstermiyor."
+            }
+          },
+          {
+            "en": "Its area is very large, so there are few people per km²",
+            "tr": "Alanı çok geniş, km² başına az kişi düşüyor"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. It is the same rule as with Russia: many people on a very large area. The steps done by hand in this lesson, dividing, forming classes and choosing colours, are all in this page. The plugin saved the time of finding and joining the data.",
+          "tr": "Doğru. Rusya'daki kuralın aynısı: çok geniş bir alanda çok kişi. Bu derste elle yapılan bölme, sınıflama ve renk seçme bu sayfada da var. Eklenti, veriyi bulup birleştirme süresini kısalttı."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "Summary",
+        "tr": "Özet"
+      },
+      "title": {
+        "en": "What to remember",
+        "tr": "Akılda kalacaklar"
+      },
+      "text": {
+        "en": "**{renderer:graduatedSymbol}:** for numbers, in classes\n**{renderer:categorizedSymbol}:** for names, one colour each\n**Class method:** changes the map, not the data\n**Rate, not total:** when areas are shaded\n**Light to dark:** from low to high\n\nThe next lesson asks whether the sizes on this map are true at all.",
+        "tr": "**{renderer:graduatedSymbol}:** sayılar için, sınıflarla\n**{renderer:categorizedSymbol}:** adlar için, her birine ayrı renk\n**Sınıflama yöntemi:** veriyi değil haritayı değiştirir\n**Toplam değil oran:** alanlar boyanırken\n**Açıktan koyuya:** azdan çoğa\n\nSonraki ders, bu haritadaki büyüklüklerin doğru olup olmadığını soruyor."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      }
+    }
+  ]
+}

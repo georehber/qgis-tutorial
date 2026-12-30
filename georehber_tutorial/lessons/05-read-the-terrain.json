@@ -1,0 +1,629 @@
+{
+  "id": "read-the-terrain",
+  "order": 5,
+  "minutes": 20,
+  "title": {
+    "en": "Where does snow stay longest?",
+    "tr": "Kar en uzun nerede kalır?"
+  },
+  "summary": {
+    "en": "One elevation layer gives relief shading, slope and aspect. Together they answer a question about a real mountain.",
+    "tr": "Tek bir yükseklik katmanından kabartma, eğim ve bakı çıkar. Birlikte gerçek bir dağ hakkındaki soruyu cevaplarlar."
+  },
+  "video": "",
+  "files": [
+    "elevation"
+  ],
+  "setup": [
+    {
+      "layer": "elevation",
+      "raster": true,
+      "active": true
+    }
+  ],
+  "words": {
+    "elevation": {
+      "en": "elevation",
+      "tr": "yukseklik"
+    }
+  },
+  "steps": [
+    {
+      "section": {
+        "en": "Elevation",
+        "tr": "Yükseklik"
+      },
+      "title": {
+        "en": "The question",
+        "tr": "Soru"
+      },
+      "text": {
+        "en": "This is Bozdağ, a mountain in western Türkiye. In spring, on which slopes does its snow stay longest?\n\nThe layer is a **raster**: a grid of cells. Each cell is 60 metres wide and holds one number, the elevation in metres. Such a layer is called a DEM.\n\nData: Copernicus DEM GLO-30.",
+        "tr": "Burası Türkiye'nin batısındaki Bozdağ. İlkbaharda kar en uzun hangi yamaçlarda kalır?\n\nBu katman bir **raster**: hücrelerden oluşan bir ızgara. Her hücre 60 metre genişliğinde ve tek bir sayı tutar: metre olarak yükseklik. Böyle katmanlara DEM denir.\n\nVeri: Copernicus DEM GLO-30."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Read a cell",
+        "tr": "Bir hücreyi okuma"
+      },
+      "text": {
+        "en": "Bright cells are high, dark cells are low. Choose {action:mActionIdentify} and click a bright place on the ridge, above 1,500 metres.",
+        "tr": "Açık renkli hücreler yüksek, koyu olanlar alçak. {action:mActionIdentify} seçilip sırtta, 1.500 metrenin üstünde açık renkli bir yere tıklanır."
+      },
+      "hint": {
+        "en": "The value is in the Band 1 row of the results. The framed area is the summit.",
+        "tr": "Değer, sonuçlardaki Bant 1 satırında yazar. Çerçeveli yer zirvedir."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionIdentify"
+        },
+        {
+          "type": "map",
+          "box": [
+            28.06,
+            38.305,
+            28.145,
+            38.34
+          ]
+        }
+      ],
+      "check": {
+        "type": "identified_value",
+        "min": 1500,
+        "max": 2200
+      }
+    },
+    {
+      "section": {
+        "en": "Hillshade",
+        "tr": "Kabartma"
+      },
+      "title": {
+        "en": "Make the relief visible",
+        "tr": "Kabartmayı görünür yapma"
+      },
+      "text": {
+        "en": "Open {path:mProcessingUserMenu_gdal:hillshade}, press the framed run button and close the window when it has finished.\n\nThe tool lights the ground with an imaginary sun and calculates how bright each cell is.",
+        "tr": "{path:mProcessingUserMenu_gdal:hillshade} açılır, çerçeveli çalıştırma düğmesine basılır, bitince pencere kapatılır.\n\nAraç, araziyi hayali bir güneşle aydınlatıp her hücrenin ne kadar parlak olacağını hesaplar."
+      },
+      "hint": {
+        "en": "The settings can stay as they are.",
+        "tr": "Ayarlar olduğu gibi kalabilir."
+      },
+      "targets": [
+        {
+          "type": "tool",
+          "button": "input",
+          "layer": "elevation"
+        },
+        {
+          "type": "tool",
+          "button": "run"
+        },
+        {
+          "type": "tool",
+          "button": "close"
+        },
+        {
+          "type": "menu",
+          "item": "mProcessingUserMenu_gdal:hillshade"
+        }
+      ],
+      "check": {
+        "type": "terrain",
+        "layer": "elevation",
+        "kind": "hillshade"
+      }
+    },
+    {
+      "title": {
+        "en": "Where does the light come from?",
+        "tr": "Işık nereden geliyor?"
+      },
+      "text": {
+        "en": "The tool used a light direction of 315 degrees. Compass degrees start at north and turn clockwise. Which slopes are dark?",
+        "tr": "Araç 315 derecelik bir ışık yönü kullandı. Pusula dereceleri kuzeyden başlar, saat yönünde artar. Hangi yamaçlar koyu?"
+      },
+      "hint": {
+        "en": "0 is north, 90 is east, 180 is south, 270 is west.",
+        "tr": "0 kuzey, 90 doğu, 180 güney, 270 batı."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Those facing north-west",
+            "tr": "Kuzeybatıya bakanlar",
+            "why": {
+              "en": "315 is north-west, so these face the light and are bright.",
+              "tr": "315 kuzeybatıdır, bu yamaçlar ışığa bakar ve parlaktır."
+            }
+          },
+          {
+            "en": "Those facing south-east",
+            "tr": "Güneydoğuya bakanlar"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. Light from the top left is a habit of map making: most people then see ridges as raised. North of the tropics the sun never really shines from there, so a hillshade is a drawing aid, not a sunshine map.",
+          "tr": "Doğru. Işığın sol üstten gelmesi haritacılıkta bir alışkanlıktır, çoğu kişi sırtları böyle kabarık görür. Dönencenin kuzeyinde güneş gün ortasında oradan gelmez. Kabartma, çizime yardımcıdır, güneşlenme haritası değildir."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "Slope",
+        "tr": "Eğim"
+      },
+      "title": {
+        "en": "Calculate the slope",
+        "tr": "Eğimi hesaplama"
+      },
+      "text": {
+        "en": "Open {path:mProcessingUserMenu_gdal:slope}. **Look at the input layer first: it must be {word:elevation}.** Then run it and close the window.\n\nQGIS suggests the layer that was added last. The slope of a shading would be a meaningless number, and no error would be shown.",
+        "tr": "{path:mProcessingUserMenu_gdal:slope} açılır. **Önce girdi katmanına bakılır: {word:elevation} olmalı.** Sonra çalıştırılıp pencere kapatılır.\n\nQGIS son eklenen katmanı önerir. Kabartmanın eğimi anlamsız bir sayı olurdu, üstelik hata da verilmezdi."
+      },
+      "hint": {
+        "en": "If the step does not pass, the input was another layer. Run it again with {word:elevation}.",
+        "tr": "Adım geçmiyorsa girdi başka bir katmandı. {word:elevation} seçilip yeniden çalıştırılır."
+      },
+      "targets": [
+        {
+          "type": "tool",
+          "button": "input",
+          "layer": "elevation"
+        },
+        {
+          "type": "tool",
+          "button": "run"
+        },
+        {
+          "type": "tool",
+          "button": "close"
+        },
+        {
+          "type": "menu",
+          "item": "mProcessingUserMenu_gdal:slope"
+        }
+      ],
+      "check": {
+        "type": "terrain",
+        "layer": "elevation",
+        "kind": "slope"
+      }
+    },
+    {
+      "title": {
+        "en": "Slope in degrees",
+        "tr": "Derece olarak eğim"
+      },
+      "text": {
+        "en": "Each cell now holds a slope in degrees: 0 is flat. A road climbs 45 metres over 45 metres of distance. What is its slope?",
+        "tr": "Her hücre artık derece olarak eğim tutuyor: 0 düz demek. Bir yol, 45 metre ilerlerken 45 metre yükseliyor. Eğimi nedir?"
+      },
+      "hint": {
+        "en": "Rise and distance are equal, as in a square cut along its diagonal.",
+        "tr": "Yükselme ve ilerleme eşit, köşegeninden kesilmiş bir kare gibi."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "45 degrees, which is 100 percent",
+            "tr": "45 derece, yani yüzde 100"
+          },
+          {
+            "en": "45 degrees, which is 45 percent",
+            "tr": "45 derece, yani yüzde 45",
+            "why": {
+              "en": "Percent is rise divided by distance: 45 / 45 = 1, so 100 percent.",
+              "tr": "Yüzde, yükselmenin ilerlemeye bölümüdür: 45 / 45 = 1, yani yüzde 100."
+            }
+          },
+          {
+            "en": "90 degrees, which is 100 percent",
+            "tr": "90 derece, yani yüzde 100",
+            "why": {
+              "en": "90 degrees is a vertical wall.",
+              "tr": "90 derece dik bir duvardır."
+            }
+          }
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Right. Degrees and percent are different units, so a slope map always says which one it uses.",
+          "tr": "Doğru. Derece ile yüzde farklı birimlerdir, bu yüzden eğim haritasında hangisinin kullanıldığı mutlaka yazılır."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Why metres?",
+        "tr": "Neden metre?"
+      },
+      "text": {
+        "en": "This layer is in EPSG:32635, a UTM system in metres. What would go wrong if its cells were measured in degrees, as in the earlier lessons?",
+        "tr": "Bu katman EPSG:32635 sisteminde, birimi metre olan bir UTM dilimi. Hücreler önceki derslerdeki gibi derece olsaydı ne bozulurdu?"
+      },
+      "hint": {
+        "en": "Slope is height divided by distance.",
+        "tr": "Eğim, yüksekliğin mesafeye bölümüdür."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Nothing, QGIS fixes it",
+            "tr": "Hiçbir şey, QGIS düzeltir",
+            "why": {
+              "en": "The tool divides the numbers it is given.",
+              "tr": "Araç, verilen sayıları olduğu gibi böler."
+            }
+          },
+          {
+            "en": "Metres of height would be divided by degrees",
+            "tr": "Metre olan yükseklik dereceye bölünürdü"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. A cell would be about 0.0006 wide, so almost every place would look like a cliff. Before slope and aspect, the layer is converted to a system in metres.",
+          "tr": "Doğru. Hücre yaklaşık 0,0006 genişliğinde olurdu, neredeyse her yer uçurum çıkardı. Eğim ve bakıdan önce katman metre birimli bir sisteme çevrilir."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "Aspect",
+        "tr": "Bakı"
+      },
+      "title": {
+        "en": "Calculate the aspect",
+        "tr": "Bakıyı hesaplama"
+      },
+      "text": {
+        "en": "Aspect is the compass direction a slope faces. Open {path:mProcessingUserMenu_gdal:aspect}, choose {word:elevation} as input, run it and close the window.",
+        "tr": "Bakı, yamacın baktığı pusula yönüdür. {path:mProcessingUserMenu_gdal:aspect} açılır, girdi olarak {word:elevation} seçilir, çalıştırılıp pencere kapatılır."
+      },
+      "hint": {
+        "en": "The input is again the layer that needs attention.",
+        "tr": "Dikkat edilecek yer yine girdi katmanı."
+      },
+      "targets": [
+        {
+          "type": "tool",
+          "button": "input",
+          "layer": "elevation"
+        },
+        {
+          "type": "tool",
+          "button": "run"
+        },
+        {
+          "type": "tool",
+          "button": "close"
+        },
+        {
+          "type": "menu",
+          "item": "mProcessingUserMenu_gdal:aspect"
+        }
+      ],
+      "check": {
+        "type": "terrain",
+        "layer": "elevation",
+        "kind": "aspect"
+      }
+    },
+    {
+      "title": {
+        "en": "The shady side",
+        "tr": "Gölgeli yamaç"
+      },
+      "text": {
+        "en": "Bozdağ is in the northern hemisphere. Which slopes get the least sun?",
+        "tr": "Bozdağ kuzey yarımkürede. En az güneşi hangi yamaçlar alır?"
+      },
+      "hint": {
+        "en": "At noon the sun is in the south there.",
+        "tr": "Orada öğle vakti güneş güneydedir."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Aspect around 180",
+            "tr": "Bakısı 180 dolayında olanlar",
+            "why": {
+              "en": "180 is south, the sunny side there.",
+              "tr": "180 güneydir, orada güneşli taraf."
+            }
+          },
+          {
+            "en": "Aspect near 0 or 360",
+            "tr": "Bakısı 0'a veya 360'a yakın olanlar"
+          },
+          {
+            "en": "Aspect around 90",
+            "tr": "Bakısı 90 dolayında olanlar",
+            "why": {
+              "en": "90 is east. It gets the morning sun.",
+              "tr": "90 doğudur, sabah güneşini alır."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right, both 0 and 360 mean north. In the southern hemisphere it is the other way round: south-facing slopes are the shady ones.",
+          "tr": "Doğru, 0 da 360 da kuzey demektir. Güney yarımkürede tersi olur, gölgeli yamaçlar güneye bakanlardır."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "The answer",
+        "tr": "Cevap"
+      },
+      "title": {
+        "en": "Bring them together",
+        "tr": "Birleştirme"
+      },
+      "text": {
+        "en": "Snow stays where it is high **and** faces north. Open {path:mActionShowRasterCalculator}:\n\n`\"{word:elevation}@1\" > 1500 AND (\"{raster:aspect}@1\" > 315 OR \"{raster:aspect}@1\" < 45)`\n\nIn plain words: higher than 1500 m **and** facing north. North is around 0 degrees, so it has two sides: above 315 **or** below 45. No angle can be both at once, that is why **OR**.\n\nLayers and signs are picked in the window, only numbers are typed. Tick the framed box so that no file is needed, and press OK.",
+        "tr": "Kar, yüksek **ve** kuzeye bakan yerde kalır. {path:mActionShowRasterCalculator} açılır:\n\n`\"{word:elevation}@1\" > 1500 AND (\"{raster:aspect}@1\" > 315 OR \"{raster:aspect}@1\" < 45)`\n\nOkunuşu: 1500 metreden yüksek **ve** kuzeye bakan. Kuzey 0 derecenin iki yanıdır: 315'ten büyük **veya** 45'ten küçük. Bir açı aynı anda ikisi birden olamaz, bu yüzden **OR**.\n\nKatmanlar ve işaretler pencereden seçilir, yalnızca sayılar yazılır. Dosya gerekmesin diye çerçeveli kutu işaretlenir, Tamam'a basılır."
+      },
+      "hint": {
+        "en": "The brackets around the OR part are needed.",
+        "tr": "OR bölümünün parantezleri gereklidir."
+      },
+      "targets": [
+        {
+          "type": "build",
+          "window": "QgsRasterCalcDialogBase",
+          "parts": [
+            {
+              "band": "elevation",
+              "why": {
+                "en": "The elevation. The number after @ is the band.",
+                "tr": "Yükseklik. @ işaretinden sonraki sayı banttır."
+              }
+            },
+            {
+              "key": ">",
+              "why": {
+                "en": "Greater than.",
+                "tr": "Büyüktür."
+              }
+            },
+            {
+              "type": "1500",
+              "why": {
+                "en": "1500 metres.",
+                "tr": "1500 metre."
+              }
+            },
+            {
+              "key": "AND",
+              "why": {
+                "en": "**and**: the part in brackets must be true too.",
+                "tr": "**ve**: parantez içindeki de doğru olmalı."
+              }
+            },
+            {
+              "key": "(",
+              "why": {
+                "en": "The bracket keeps the two sides of north together.",
+                "tr": "Parantez, kuzeyin iki yanını bir arada tutar."
+              }
+            },
+            {
+              "band": "aspect",
+              "why": {
+                "en": "The direction the slope faces, in degrees.",
+                "tr": "Yamacın baktığı yön, derece olarak."
+              }
+            },
+            {
+              "key": ">"
+            },
+            {
+              "type": "315",
+              "why": {
+                "en": "From 315 degrees on: the north-west side.",
+                "tr": "315 dereceden sonrası: kuzeybatı yanı."
+              }
+            },
+            {
+              "key": "OR",
+              "why": {
+                "en": "**or**: one of the two is enough.",
+                "tr": "**veya**: ikisinden biri yeter."
+              }
+            },
+            {
+              "band": "aspect",
+              "why": {
+                "en": "The direction again.",
+                "tr": "Yine yön."
+              }
+            },
+            {
+              "key": "<",
+              "why": {
+                "en": "Less than.",
+                "tr": "Küçüktür."
+              }
+            },
+            {
+              "type": "45",
+              "why": {
+                "en": "Up to 45 degrees: the north-east side.",
+                "tr": "45 dereceye kadar: kuzeydoğu yanı."
+              }
+            },
+            {
+              "key": ")",
+              "why": {
+                "en": "Closes the bracket.",
+                "tr": "Parantezi kapatır."
+              }
+            }
+          ]
+        },
+        {
+          "type": "dialog",
+          "window": "QgsRasterCalcDialogBase",
+          "widget": "mUseVirtualProviderCheckBox",
+          "checked": true
+        },
+        {
+          "type": "dialog",
+          "window": "QgsRasterCalcDialogBase",
+          "widget": "ok"
+        },
+        {
+          "type": "menu",
+          "item": "mActionShowRasterCalculator"
+        }
+      ],
+      "check": {
+        "type": "raster_where",
+        "layer": "elevation",
+        "above": 1500,
+        "facing": "north"
+      }
+    },
+    {
+      "title": {
+        "en": "Reading the result",
+        "tr": "Sonucu okuma"
+      },
+      "text": {
+        "en": "The new layer has only two values. White cells are 1. What do they show?",
+        "tr": "Yeni katmanda yalnızca iki değer var. Beyaz hücreler 1. Neyi gösteriyorlar?"
+      },
+      "hint": {
+        "en": "The calculator writes 1 where the expression is true.",
+        "tr": "Hesaplayıcı, ifadenin doğru olduğu yere 1 yazar."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Where there is snow today",
+            "tr": "Bugün kar olan yerleri",
+            "why": {
+              "en": "The layer knows elevation and aspect, not the weather.",
+              "tr": "Katman yüksekliği ve bakıyı bilir, havayı bilmez."
+            }
+          },
+          {
+            "en": "Where snow is likely to stay longer",
+            "tr": "Karın daha uzun kalabileceği yerleri"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. It is an estimate from two conditions. Wind, trees and the amount of snow also matter. A good analysis says what it left out.",
+          "tr": "Doğru. Bu, iki koşula dayanan bir tahmin. Rüzgar, ağaçlar ve yağan kar miktarı da önemlidir. İyi bir analiz neyi hesaba katmadığını söyler."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Why OR?",
+        "tr": "Neden OR?"
+      },
+      "text": {
+        "en": "The aspect part uses OR. What would \"> 315 AND < 45\" give?",
+        "tr": "Bakı bölümünde OR var. \"> 315 AND < 45\" yazılsaydı ne çıkardı?"
+      },
+      "hint": {
+        "en": "Look for one number that is both above 315 and below 45.",
+        "tr": "Hem 315'ten büyük hem 45'ten küçük bir sayı aranır."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "The same result",
+            "tr": "Aynı sonuç",
+            "why": {
+              "en": "Try to find a number that satisfies both.",
+              "tr": "İkisini birden sağlayan bir sayı aranır."
+            }
+          },
+          {
+            "en": "No cell at all",
+            "tr": "Hiçbir hücre"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. No number is above 315 and below 45 at once. North is at both ends of the circle, so the two parts are joined with OR.",
+          "tr": "Doğru. Hiçbir sayı aynı anda hem 315'ten büyük hem 45'ten küçük olamaz. Kuzey, çemberin iki ucundadır, bu yüzden iki bölüm OR ile birleşir."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "title": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "text": {
+        "en": "There is no frame this time.\n\nMost slab avalanches start on slopes steeper than 30 degrees. Make a layer that shows all places **steeper than 30 degrees**.",
+        "tr": "Bu kez çerçeve yok.\n\nÇığların çoğu 30 dereceden dik yamaçlarda başlar. **30 dereceden dik** bütün yerleri gösteren bir katman hazırlanır."
+      },
+      "hint": {
+        "en": "The raster calculator with one condition: `\"{raster:slope}@1\" > 30`",
+        "tr": "Raster hesaplayıcıda tek koşul: `\"{raster:slope}@1\" > 30`"
+      },
+      "targets": [],
+      "check": {
+        "type": "raster_where",
+        "layer": "elevation",
+        "steeper": 30
+      }
+    },
+    {
+      "section": {
+        "en": "Summary",
+        "tr": "Özet"
+      },
+      "title": {
+        "en": "What to remember",
+        "tr": "Akılda kalacaklar"
+      },
+      "text": {
+        "en": "**DEM:** a grid of elevations\n**Hillshade:** makes relief visible, not a sunshine map\n**Slope:** how steep, in degrees or percent\n**Aspect:** which way it faces, 0 and 360 are north\n**Input layer:** check it every time\n**Metres:** before slope and aspect\n\nThese layers are temporary and are lost when QGIS closes. To keep one, give a file name in the tool window.\n\nThe next lesson turns this mountain into a finished location map.",
+        "tr": "**DEM:** yüksekliklerden oluşan ızgara\n**Kabartma:** araziyi görünür yapar, güneşlenme haritası değildir\n**Eğim:** ne kadar dik, derece veya yüzde olarak\n**Bakı:** hangi yöne baktığı, 0 ve 360 kuzeydir\n**Girdi katmanı:** her seferinde bakılır\n**Metre:** eğim ve bakıdan önce şart\n\nBu katmanlar geçicidir, QGIS kapanınca kaybolur. Saklamak için araç penceresinde dosya adı verilir.\n\nSonraki derste bu dağın lokasyon haritası baştan sona hazırlanacak."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      }
+    }
+  ]
+}

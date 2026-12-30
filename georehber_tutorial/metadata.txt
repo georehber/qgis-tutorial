@@ -1,0 +1,19 @@
+[general]
+name=GeoRehber Tutorial
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+description=Hands-on QGIS lessons inside QGIS: the panel says what to do, a frame shows where, and each step is checked.
+about=Learn QGIS by using it. Each lesson opens in its own project with data that comes with the plugin. The panel explains one step at a time, a frame on the screen shows the button or the row to use, and the lesson moves on when the step is done. Progress is remembered. The panel and the lessons are in English and Turkish, and button names are shown in the language of your QGIS. Practice files are kept in the "GeoRehber Tutorial" folder in Documents. No extra Python packages are needed. An internet connection is only used in the steps that install another plugin, and those can be skipped. Map data: Natural Earth, Copernicus DEM GLO-30, © OpenStreetMap contributors (ODbL).
+    QGIS'i kullanarak öğrenmek için dersler. Her ders, eklentiyle gelen veriyle kendi projesinde açılır. Panel adımları tek tek anlatır, ekrandaki çerçeve kullanılacak düğmeyi veya satırı gösterir, adım yapılınca ders ilerler. Kalınan yer hatırlanır. Panel ve dersler Türkçe ve İngilizcedir, düğme adları QGIS'in dilinde yazılır. Ders dosyaları Belgeler'deki "GeoRehber Tutorial" klasöründe durur. Ek Python paketi gerekmez. İnternet yalnızca başka bir eklentinin kurulduğu adımlarda kullanılır, bu adımlar atlanabilir. Harita verisi: Natural Earth, Copernicus DEM GLO-30, © OpenStreetMap katkıcıları (ODbL).
+version=1.0.0
+author=Mehmet Ali Yanmaz (GeoRehber)
+email=georehber01@gmail.com
+homepage=https://georehber.com/qgis-eklentileri.html
+repository=https://github.com/georehber/qgis-tutorial
+tracker=https://github.com/georehber/qgis-tutorial/issues
+tags=tutorial, learning, education, training, beginner, lessons, teaching
+category=Plugins
+icon=resources/icons/icon.svg
+experimental=False
+deprecated=False
+changelog=1.0.0 - First release.

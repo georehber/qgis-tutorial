@@ -1,0 +1,841 @@
+{
+  "id": "first-map",
+  "order": 1,
+  "minutes": 15,
+  "title": {
+    "en": "First steps in QGIS",
+    "tr": "QGIS'e ilk adım"
+  },
+  "summary": {
+    "en": "Get to know the window, see how plugins work, add layers, click a country to read its data and save the project.",
+    "tr": "Pencereyi tanıma, eklentiler, katman ekleme, bir ülkeye tıklayıp bilgisini okuma ve projeyi kaydetme."
+  },
+  "video": "",
+  "files": [
+    "countries",
+    "cities"
+  ],
+  "words": {
+    "countries": {
+      "en": "countries",
+      "tr": "ulkeler"
+    },
+    "cities": {
+      "en": "cities",
+      "tr": "sehirler"
+    },
+    "population": {
+      "en": "population",
+      "tr": "nufus"
+    },
+    "brazil": {
+      "en": "Brazil",
+      "tr": "Brezilya"
+    }
+  },
+  "steps": [
+    {
+      "section": {
+        "en": "The window",
+        "tr": "Pencere"
+      },
+      "title": {
+        "en": "The map area",
+        "tr": "Harita alanı"
+      },
+      "text": {
+        "en": "The large area in the middle is where the map is drawn. It is empty now because no data has been added yet.\n\nThe tools are above it and the panels are at the sides.",
+        "tr": "Ortadaki büyük alana harita çizilir. Henüz veri eklenmediği için şimdi boş.\n\nÜstünde araçlar, yanlarında paneller durur."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Toolbars",
+        "tr": "Araç çubukları"
+      },
+      "text": {
+        "en": "Each button here is a tool. Rest the mouse on a button to see its name.\n\nThe same tools are also in the menus at the top, so nothing is lost if a button is not visible.",
+        "tr": "Buradaki her düğme bir araçtır. Fare düğmenin üzerinde bekletilince adı görünür.\n\nAynı araçlar üstteki menülerde de bulunur, düğme görünmüyorsa oradan açılır."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "toolbars"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Close the {dock:Browser} panel",
+        "tr": "{dock:Browser} panelini kapatma"
+      },
+      "text": {
+        "en": "The {dock:Browser} panel shows the folders, files and databases on the computer. Data is added to the map from here.\n\nPanels are sometimes closed by accident. To see how to get one back, close this panel with the cross at its top right.",
+        "tr": "{dock:Browser} panelinde bilgisayardaki klasörler, dosyalar ve veritabanları görünür. Haritaya veri buradan eklenir.\n\nPaneller bazen yanlışlıkla kapanır. Nasıl geri geldiğini görmek için panel, sağ üstündeki çarpıyla kapatılır."
+      },
+      "hint": {
+        "en": "The cross is on the title bar of the panel.",
+        "tr": "Çarpı, panelin başlık çubuğunda."
+      },
+      "targets": [
+        {
+          "type": "dock_close",
+          "name": "Browser"
+        }
+      ],
+      "check": {
+        "type": "dock",
+        "name": "Browser",
+        "visible": false
+      }
+    },
+    {
+      "title": {
+        "en": "Open it again",
+        "tr": "Paneli geri açma"
+      },
+      "text": {
+        "en": "Every panel is listed in the menu: {path:panel:Browser}\n\nA right click on an empty part of the toolbars opens the same list.",
+        "tr": "Bütün paneller menüde sıralanır: {path:panel:Browser}\n\nAraç çubuklarının boş bir yerine sağ tıklanınca da aynı liste açılır."
+      },
+      "hint": {
+        "en": "The frame moves to the next menu item as the menus open.",
+        "tr": "Menüler açıldıkça çerçeve sıradaki satıra geçer."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "panel:Browser"
+        }
+      ],
+      "check": {
+        "type": "dock",
+        "name": "Browser",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "Close the {dock:Layers} panel",
+        "tr": "{dock:Layers} panelini kapatma"
+      },
+      "text": {
+        "en": "The {dock:Layers} panel lists the data on the map. Layers are ordered, hidden and styled here. It is the panel used most in QGIS.\n\nClose this one with its cross as well.",
+        "tr": "{dock:Layers} panelinde haritadaki veriler sıralanır. Katmanlar burada sıralanır, gizlenir ve renklendirilir. QGIS'te en çok kullanılan panel budur.\n\nBu panel de çarpısıyla kapatılır."
+      },
+      "hint": {
+        "en": "The cross is on the title bar of the panel.",
+        "tr": "Çarpı, panelin başlık çubuğunda."
+      },
+      "targets": [
+        {
+          "type": "dock_close",
+          "name": "Layers"
+        }
+      ],
+      "check": {
+        "type": "dock",
+        "name": "Layers",
+        "visible": false
+      }
+    },
+    {
+      "title": {
+        "en": "Bring the layers back",
+        "tr": "Katmanları geri getirme"
+      },
+      "text": {
+        "en": "The way is the same: {path:panel:Layers}",
+        "tr": "Yol aynı: {path:panel:Layers}"
+      },
+      "hint": {
+        "en": "The frame moves to the next menu item as the menus open.",
+        "tr": "Menüler açıldıkça çerçeve sıradaki satıra geçer."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "panel:Layers"
+        }
+      ],
+      "check": {
+        "type": "dock",
+        "name": "Layers",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "The status bar",
+        "tr": "Durum çubuğu"
+      },
+      "text": {
+        "en": "The bar at the bottom shows the coordinates under the mouse, the map scale and the coordinate system of the project.\n\nThe search box on the left finds tools and layers by name.",
+        "tr": "Alttaki çubukta farenin bulunduğu yerin koordinatı, haritanın ölçeği ve projenin koordinat sistemi yazar.\n\nSoldaki arama kutusu araçları ve katmanları adıyla bulur."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "statusbar"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "section": {
+        "en": "Plugins",
+        "tr": "Eklentiler"
+      },
+      "title": {
+        "en": "What is a plugin?",
+        "tr": "Eklenti nedir?"
+      },
+      "text": {
+        "en": "A plugin adds a new tool to QGIS: downloading data, drawing charts, preparing a map. Most are written by users and shared in the official QGIS repository.\n\nThis tutorial is a plugin too. Plugins are managed from the framed menu.",
+        "tr": "Eklenti QGIS'e yeni bir araç katar: veri indirme, grafik çizme, harita hazırlama gibi. Çoğunu kullanıcılar yazar ve resmî QGIS deposunda paylaşır.\n\nBu ders de bir eklentidir. Eklentiler çerçeveli menüden yönetilir."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Widely used plugins",
+        "tr": "Çok kullanılan eklentiler"
+      },
+      "text": {
+        "en": "**QuickMapServices:** background maps such as OpenStreetMap and satellite images\n**QuickOSM:** roads, buildings and other data from OpenStreetMap\n**Qgis2threejs:** 3D maps\n**qgis2web:** web maps\n**Semi-Automatic Classification Plugin:** satellite image classification\n**GeoRehber plugins:** location maps, risk and suitability analysis, themes",
+        "tr": "**QuickMapServices:** OpenStreetMap ve uydu görüntüsü gibi altlık haritalar\n**QuickOSM:** OpenStreetMap'ten yol, bina gibi veriler\n**Qgis2threejs:** üç boyutlu harita\n**qgis2web:** web haritası\n**Semi-Automatic Classification Plugin:** uydu görüntüsü sınıflandırma\n**GeoRehber eklentileri:** lokasyon haritası, risk ve uygunluk analizi, Türkiye nüfusu, tema"
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Open the plugin window",
+        "tr": "Eklenti penceresini açma"
+      },
+      "text": {
+        "en": "Open {path:mActionManagePlugins}\n\nThe window may take a few seconds to open while the list is downloaded.",
+        "tr": "{path:mActionManagePlugins} açılır.\n\nListe indirilirken pencerenin açılması birkaç saniye sürebilir."
+      },
+      "hint": {
+        "en": "Without an internet connection only the installed plugins are listed. The plugin steps can then be skipped.",
+        "tr": "İnternet yoksa yalnızca yüklü eklentiler listelenir. Bu durumda eklenti adımları atlanabilir."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "plugins_open",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "Search for a plugin",
+        "tr": "Eklenti arama"
+      },
+      "text": {
+        "en": "Type **QuickMapServices** in the search box. It is the most downloaded plugin for background maps.",
+        "tr": "Arama kutusuna **QuickMapServices** yazılır. Altlık haritalar için en çok indirilen eklenti budur."
+      },
+      "hint": {
+        "en": "The search box is at the top of the plugin window.",
+        "tr": "Arama kutusu eklenti penceresinin üstünde."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "widget": "leFilter",
+          "note": {
+            "en": "Type **QuickMapServices** in this box.",
+            "tr": "Bu kutuya **QuickMapServices** yazılır."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "plugins_search",
+        "text": "quickmap",
+        "settle": true
+      }
+    },
+    {
+      "title": {
+        "en": "Read about it",
+        "tr": "Eklentiyi inceleme"
+      },
+      "text": {
+        "en": "Click its name in the list. The description, version and number of downloads appear on the right.\n\nNot in the list? Close the window and skip this step.",
+        "tr": "Listede adına tıklanır. Sağda açıklaması, sürümü ve indirilme sayısı görünür.\n\nListede yoksa pencere kapatılıp bu adım atlanır."
+      },
+      "hint": {
+        "en": "The name is in the list in the middle of the window. If the list is empty, check the internet connection.",
+        "tr": "Ad, pencerenin ortasındaki listede. Liste boşsa internet bağlantısına bakılır."
+      },
+      "targets": [
+        {
+          "type": "plugin",
+          "text": "NextGIS QuickMapServices",
+          "note": {
+            "en": "Click this name in the list.",
+            "tr": "Listede bu ada tıklanır."
+          }
+        },
+        {
+          "type": "dialog",
+          "widget": "leFilter",
+          "note": {
+            "en": "Type **QuickMapServices** in this box.",
+            "tr": "Bu kutuya **QuickMapServices** yazılır."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "plugin_selected",
+        "text": "NextGIS QuickMapServices"
+      }
+    },
+    {
+      "title": {
+        "en": "Search for GeoRehber",
+        "tr": "GeoRehber araması"
+      },
+      "text": {
+        "en": "Clear the search box and type **GeoRehber**. The GeoRehber plugins are listed.",
+        "tr": "Arama kutusu temizlenip **GeoRehber** yazılır. GeoRehber eklentileri sıralanır."
+      },
+      "hint": {
+        "en": "The search box is at the top of the plugin window.",
+        "tr": "Arama kutusu eklenti penceresinin üstünde."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "widget": "leFilter",
+          "note": {
+            "en": "Type **GeoRehber** in this box.",
+            "tr": "Bu kutuya **GeoRehber** yazılır."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "plugins_search",
+        "text": "georehber",
+        "settle": true
+      }
+    },
+    {
+      "title": {
+        "en": "Install a plugin",
+        "tr": "Eklenti kurma"
+      },
+      "text": {
+        "en": "Select **GeoRehber Theme** in the list, then press the install button at the bottom right. This plugin changes the colours of the QGIS window.\n\nTo go on without installing, close the window and skip this step.",
+        "tr": "Listeden **GeoRehber Theme** seçilir, sağ alttaki yükleme düğmesine basılır. Bu eklenti QGIS penceresinin renklerini değiştirir.\n\nKurmadan devam etmek için pencere kapatılıp bu adım atlanır."
+      },
+      "hint": {
+        "en": "First the name in the list, then the button at the bottom right. It takes a few seconds.",
+        "tr": "Önce listedeki ada, sonra sağ alttaki düğmeye basılır. Birkaç saniye sürer."
+      },
+      "targets": [
+        {
+          "type": "plugin",
+          "text": "GeoRehber Theme",
+          "note": {
+            "en": "Click this name in the list.",
+            "tr": "Listede bu ada tıklanır."
+          }
+        },
+        {
+          "type": "dialog",
+          "widget": "buttonInstall",
+          "note": {
+            "en": "Press the install button. It takes a few seconds.",
+            "tr": "Yükleme düğmesine basılır. Birkaç saniye sürer."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "plugin_installed",
+        "package": "georehber_theme"
+      }
+    },
+    {
+      "title": {
+        "en": "Close the window",
+        "tr": "Pencereyi kapatma"
+      },
+      "text": {
+        "en": "The plugin is ready to use, QGIS does not need to be restarted. Close the plugin window.",
+        "tr": "Eklenti kullanıma hazır, QGIS'i yeniden başlatmak gerekmez. Eklenti penceresi kapatılır."
+      },
+      "hint": {
+        "en": "The close button is at the bottom of the window.",
+        "tr": "Kapatma düğmesi pencerenin altında."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "widget": "close",
+          "note": {
+            "en": "Close the window with this button.",
+            "tr": "Pencere bu düğmeyle kapatılır."
+          }
+        }
+      ],
+      "check": {
+        "type": "plugins_open",
+        "visible": false
+      }
+    },
+    {
+      "needs": "georehber_theme",
+      "title": {
+        "en": "Try a dark theme",
+        "tr": "Koyu temayı deneme"
+      },
+      "text": {
+        "en": "The new plugin is in the menu: **GeoRehber > Theme**\n\nChoose **GeoRehber Dark**. The window changes at once, the map colours stay the same.",
+        "tr": "Yeni eklenti menüde: **GeoRehber > Tema**\n\n**GeoRehber Koyu** seçilir. Pencere hemen değişir, haritanın renkleri aynı kalır."
+      },
+      "hint": {
+        "en": "The frame moves to the next menu item as the menus open.",
+        "tr": "Menüler açıldıkça çerçeve sıradaki satıra geçer."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "submenu:GeoRehberThemeMenu:1"
+        }
+      ],
+      "check": {
+        "type": "setting",
+        "key": "georehber/theme/active",
+        "values": [
+          "GeoRehber Koyu"
+        ]
+      }
+    },
+    {
+      "needs": "georehber_theme",
+      "title": {
+        "en": "Try another colour",
+        "tr": "Başka bir renk deneme"
+      },
+      "text": {
+        "en": "Choose **Cherry Blossom** from the same menu. It is a light, pink theme.",
+        "tr": "Aynı menüden **Kiraz Çiçeği** seçilir. Bu, pembe tonlu açık bir temadır."
+      },
+      "hint": {
+        "en": "The menu is **GeoRehber > Theme**.",
+        "tr": "Menü: **GeoRehber > Tema**."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "submenu:GeoRehberThemeMenu:4"
+        }
+      ],
+      "check": {
+        "type": "setting",
+        "key": "georehber/theme/active",
+        "values": [
+          "GeoRehber Kiraz Çiçeği"
+        ]
+      }
+    },
+    {
+      "needs": "georehber_theme",
+      "title": {
+        "en": "Make your own theme",
+        "tr": "Kendi rengini seçme"
+      },
+      "text": {
+        "en": "Choose **Choose your own colour...** from the same menu, pick a colour in the window and press **Apply**. The theme is built from that colour.\n\n**Off** in the menu brings the old look back at any time.",
+        "tr": "Aynı menüden **Kendi rengini seç...** açılır, pencerede bir renk seçilip **Uygula** düğmesine basılır. Tema o renge göre hazırlanır.\n\nMenüdeki **Kapalı** istendiği zaman eski görünüme döndürür."
+      },
+      "hint": {
+        "en": "The menu is **GeoRehber > Theme**.",
+        "tr": "Menü: **GeoRehber > Tema**."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "submenu:GeoRehberThemeMenu:end"
+        }
+      ],
+      "check": {
+        "type": "setting",
+        "key": "georehber/theme/active",
+        "values": [
+          "GeoRehber Kendi Rengim Açık",
+          "GeoRehber Kendi Rengim Koyu"
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Where plugins appear",
+        "tr": "Eklentiler nerede görünür?"
+      },
+      "text": {
+        "en": "An installed plugin adds a button to the toolbars or an item to the menus. GeoRehber plugins have their own **GeoRehber** menu.\n\nUpdates, removal and installing from a ZIP file are done in the same window.",
+        "tr": "Yüklenen eklenti araç çubuklarına bir düğme ya da menülere bir satır ekler. GeoRehber eklentileri **GeoRehber** menüsündedir.\n\nGüncelleme, kaldırma ve ZIP dosyasından yükleme de aynı pencereden yapılır."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "section": {
+        "en": "First map",
+        "tr": "İlk harita"
+      },
+      "title": {
+        "en": "Add the countries",
+        "tr": "Ülkeleri ekleme"
+      },
+      "text": {
+        "en": "Files are opened from the {dock:Browser} panel. Expand {home:project} at the top of the list and double-click {word:countries}.geojson.\n\nEach file added becomes a **layer** on the map.",
+        "tr": "Dosyalar {dock:Browser} panelinden açılır. Listenin üstündeki {home:project} genişletilir, {word:countries}.geojson dosyasına çift tıklanır.\n\nEklenen her dosya haritada bir **katman** olur."
+      },
+      "hint": {
+        "en": "Click the small arrow to the left of {home:project} to see the files inside.",
+        "tr": "İçindeki dosyalar {home:project} satırının solundaki küçük okla açılır."
+      },
+      "targets": [
+        {
+          "type": "tree",
+          "dock": "Browser",
+          "items": [
+            "countries",
+            "home"
+          ]
+        }
+      ],
+      "check": {
+        "type": "layer_added",
+        "layer": "countries"
+      }
+    },
+    {
+      "title": {
+        "en": "Add the cities",
+        "tr": "Şehirleri ekleme"
+      },
+      "text": {
+        "en": "Double-click {word:cities}.geojson in the same place.\n\nCountries are drawn as areas (**polygons**), cities as **points**.",
+        "tr": "Aynı yerden {word:cities}.geojson dosyasına çift tıklanır.\n\nÜlkeler alan (**poligon**), şehirler **nokta** olarak çizilir."
+      },
+      "hint": {
+        "en": "The file is right next to {word:countries}.geojson.",
+        "tr": "Dosya {word:countries}.geojson ile aynı yerde."
+      },
+      "targets": [
+        {
+          "type": "tree",
+          "dock": "Browser",
+          "items": [
+            "cities",
+            "home"
+          ]
+        }
+      ],
+      "check": {
+        "type": "layer_added",
+        "layer": "cities"
+      }
+    },
+    {
+      "title": {
+        "en": "Hide a layer",
+        "tr": "Katmanı gizleme"
+      },
+      "text": {
+        "en": "The {dock:Layers} panel lists what is on the map. The layer at the top is drawn above the others.\n\nClear the box next to {word:cities}. The points disappear, but the layer stays in the project.",
+        "tr": "{dock:Layers} panelinde haritadaki katmanlar sıralanır. Üstteki katman diğerlerinin üzerine çizilir.\n\n{word:cities} katmanının yanındaki kutunun işareti kaldırılır. Noktalar kaybolur ama katman projede kalır."
+      },
+      "hint": {
+        "en": "Click the small box itself, not the layer name.",
+        "tr": "Katman adına değil, solundaki küçük kutuya tıklanır."
+      },
+      "targets": [
+        {
+          "type": "layer",
+          "layer": "cities"
+        }
+      ],
+      "check": {
+        "type": "layer_visible",
+        "layer": "cities",
+        "visible": false
+      }
+    },
+    {
+      "title": {
+        "en": "Show it again",
+        "tr": "Katmanı geri açma"
+      },
+      "text": {
+        "en": "Tick the same box to bring the cities back.",
+        "tr": "Aynı kutu işaretlenince şehirler geri gelir."
+      },
+      "hint": {
+        "en": "The box is to the left of {word:cities}.",
+        "tr": "Kutu {word:cities} adının solunda."
+      },
+      "targets": [
+        {
+          "type": "layer",
+          "layer": "cities"
+        }
+      ],
+      "check": {
+        "type": "layer_visible",
+        "layer": "cities",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "Zoom to South America",
+        "tr": "Güney Amerika'ya yakınlaşma"
+      },
+      "text": {
+        "en": "Choose {action:mActionZoomIn}, then drag a rectangle around South America on the map.\n\nThe mouse wheel also zooms.",
+        "tr": "{action:mActionZoomIn} seçilir, sonra haritada Güney Amerika'nın çevresine dikdörtgen çizilir.\n\nFare tekerleği de yakınlaştırır."
+      },
+      "hint": {
+        "en": "South America should fill most of the map. Hold the left button while dragging.",
+        "tr": "Güney Amerika haritanın çoğunu kaplamalı. Çizerken sol tuş basılı tutulur."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionZoomIn"
+        },
+        {
+          "type": "map",
+          "box": [
+            -82,
+            -56,
+            -34,
+            13
+          ]
+        }
+      ],
+      "check": {
+        "type": "zoomed_to",
+        "box": [
+          -70,
+          -30,
+          -40,
+          0
+        ],
+        "max_height": 110
+      }
+    },
+    {
+      "title": {
+        "en": "Select the countries layer",
+        "tr": "Ülkeler katmanını seçme"
+      },
+      "text": {
+        "en": "Many QGIS tools work on the layer that is selected in the {dock:Layers} panel.\n\nClick the name {word:countries}.",
+        "tr": "QGIS'te birçok araç {dock:Layers} panelinde seçili olan katmanda çalışır.\n\n{word:countries} adına tıklanır."
+      },
+      "hint": {
+        "en": "The selected layer is highlighted in the panel.",
+        "tr": "Seçili katman panelde renkli görünür."
+      },
+      "targets": [
+        {
+          "type": "layer",
+          "layer": "countries"
+        }
+      ],
+      "check": {
+        "type": "active_layer",
+        "layer": "countries"
+      }
+    },
+    {
+      "title": {
+        "en": "Click Brazil",
+        "tr": "Brezilya'ya tıklama"
+      },
+      "text": {
+        "en": "Choose {action:mActionIdentify}, then click inside Brazil on the map.\n\nThe result panel lists everything stored for that country.",
+        "tr": "{action:mActionIdentify} seçilir, sonra haritada Brezilya'nın içine tıklanır.\n\nAçılan sonuç panelinde o ülke için kayıtlı bilgiler sıralanır."
+      },
+      "hint": {
+        "en": "Brazil is the largest country in South America. If a city shows up instead, click an empty spot inside the country with {word:countries} selected.",
+        "tr": "Brezilya Güney Amerika'nın en büyük ülkesi. Şehir çıkarsa {word:countries} katmanı seçiliyken ülkenin boş bir yerine tıklanır."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionIdentify"
+        },
+        {
+          "type": "map",
+          "box": [
+            -60,
+            -18,
+            -45,
+            -3
+          ]
+        }
+      ],
+      "check": {
+        "type": "identified",
+        "word": "brazil"
+      }
+    },
+    {
+      "title": {
+        "en": "Read the population",
+        "tr": "Nüfusu okuma"
+      },
+      "text": {
+        "en": "Look at the {word:population} row in the result. About how many people live in Brazil according to this layer?",
+        "tr": "Sonuçtaki {word:population} satırına bakılır. Bu katmana göre Brezilya'da yaklaşık kaç kişi yaşıyor?"
+      },
+      "hint": {
+        "en": "The value is a whole number. Count the digits in groups of three.",
+        "tr": "Değer tam sayı olarak yazar. Basamaklar üçer üçer ayrılınca okunur."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "21 million",
+            "tr": "21 milyon",
+            "why": {
+              "en": "A digit is missing. 211049527 has nine digits, so it is in the hundreds of millions.",
+              "tr": "Bir basamak eksik. 211049527 dokuz basamaklı, yani yüz milyonlar düzeyinde."
+            }
+          },
+          {
+            "en": "211 million",
+            "tr": "211 milyon"
+          },
+          {
+            "en": "2.1 billion",
+            "tr": "2,1 milyar",
+            "why": {
+              "en": "That would need ten digits. 211049527 has nine.",
+              "tr": "Bunun için on basamak gerekir. 211049527 dokuz basamaklı."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right: 211,049,527. The shape on the map and this number belong to the same record.",
+          "tr": "Doğru: 211.049.527. Haritadaki şekil ile bu sayı aynı kayda ait."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "See the whole world",
+        "tr": "Bütün dünyayı görme"
+      },
+      "text": {
+        "en": "Click {action:mActionZoomFullExtent}. The map zooms out until every layer fits.",
+        "tr": "{action:mActionZoomFullExtent} düğmesine basılır. Harita bütün katmanlar sığacak kadar uzaklaşır."
+      },
+      "hint": {
+        "en": "This button is useful whenever the map looks empty.",
+        "tr": "Harita boş göründüğünde de bu düğme işe yarar."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionZoomFullExtent"
+        }
+      ],
+      "check": {
+        "type": "zoomed_out",
+        "min_width": 300
+      }
+    },
+    {
+      "title": {
+        "en": "Save the project",
+        "tr": "Projeyi kaydetme"
+      },
+      "text": {
+        "en": "Click {action:mActionSaveProject}.\n\nThe project stores the layer list, their look and the map view. The data stays in its own files.",
+        "tr": "{action:mActionSaveProject} düğmesine basılır.\n\nProje dosyasında katman listesi, görünümleri ve haritanın yeri saklanır. Veri kendi dosyalarında kalır."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+S.",
+        "tr": "Klavye kısayolu Ctrl+S."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionSaveProject"
+        }
+      ],
+      "check": {
+        "type": "project_saved"
+      }
+    }
+  ]
+}

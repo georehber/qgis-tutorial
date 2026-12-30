@@ -1,0 +1,715 @@
+{
+  "id": "true-size",
+  "order": 4,
+  "minutes": 20,
+  "title": {
+    "en": "Is Greenland as big as Africa?",
+    "tr": "Grönland Afrika kadar büyük mü?"
+  },
+  "summary": {
+    "en": "Why maps change the size of countries: coordinate systems, measured areas and choosing the right projection.",
+    "tr": "Haritalar ülkelerin boyunu neden değiştirir? Koordinat sistemleri, ölçülen alanlar ve doğru projeksiyonu seçme."
+  },
+  "video": "",
+  "files": [
+    "countries"
+  ],
+  "setup": [
+    {
+      "layer": "countries",
+      "color": "#C9D8E6",
+      "active": true,
+      "filter": "\"{word:continent}\" <> '{word:antarctica}'"
+    }
+  ],
+  "words": {
+    "countries": {
+      "en": "countries",
+      "tr": "ulkeler"
+    },
+    "name": {
+      "en": "name",
+      "tr": "ad"
+    },
+    "continent": {
+      "en": "continent",
+      "tr": "kita"
+    },
+    "population": {
+      "en": "population",
+      "tr": "nufus"
+    },
+    "area": {
+      "en": "area_km2",
+      "tr": "alan_km2"
+    },
+    "africa": {
+      "en": "Africa",
+      "tr": "Afrika"
+    },
+    "south_america": {
+      "en": "South America",
+      "tr": "Güney Amerika"
+    },
+    "antarctica": {
+      "en": "Antarctica",
+      "tr": "Antarktika"
+    }
+  },
+  "steps": [
+    {
+      "section": {
+        "en": "The web map",
+        "tr": "Web haritası"
+      },
+      "title": {
+        "en": "The question",
+        "tr": "Soru"
+      },
+      "text": {
+        "en": "Most web maps show Greenland about as large as Africa. Is it?\n\nThe Earth is round and the screen is flat. Every flat map stretches something. A **coordinate system** (CRS) says how the round surface is laid flat.\n\nAntarctica is hidden with a filter in this lesson, because it would cover the screen in the next step.",
+        "tr": "Web haritalarının çoğunda Grönland, Afrika kadar büyük görünür. Gerçekten öyle mi?\n\nDünya yuvarlak, ekran düz. Düz bir harita mutlaka bir şeyi esnetir. Yuvarlak yüzeyin nasıl düzleştirildiğini **koordinat sistemi** söyler.\n\nSonraki adımda ekranı kaplayacağı için Antarktika bu derste süzgeçle gizlendi."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Switch to the web map",
+        "tr": "Web haritasına geçme"
+      },
+      "text": {
+        "en": "The coordinate system of the project is written at the bottom right. Click it. Type **3857** in the filter, choose **EPSG:3857** in the list and press OK.\n\nEach system has such a code. This one, Pseudo-Mercator, is used by most web maps.",
+        "tr": "Projenin koordinat sistemi sağ altta yazar. Ona tıklanır, filtre kutusuna **3857** yazılır, listeden **EPSG:3857** seçilip Tamam'a basılır.\n\nHer sistemin böyle bir kodu vardır. Pseudo-Mercator adlı bu sistemi web haritalarının çoğu kullanır."
+      },
+      "hint": {
+        "en": "The row with the code has to be selected, not the group above it.",
+        "tr": "Üstteki grup değil, kodun yazdığı satır seçilmelidir."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "window": "QgsProjectPropertiesBase",
+          "widget": "leSearch",
+          "until": "3857"
+        },
+        {
+          "type": "crs",
+          "code": "EPSG:3857"
+        },
+        {
+          "type": "dialog",
+          "window": "QgsProjectPropertiesBase",
+          "widget": "ok"
+        },
+        {
+          "type": "area",
+          "name": "crs"
+        }
+      ],
+      "check": {
+        "type": "project_crs",
+        "code": "EPSG:3857"
+      }
+    },
+    {
+      "title": {
+        "en": "See all of it",
+        "tr": "Tamamını görme"
+      },
+      "text": {
+        "en": "Click {action:mActionZoomFullExtent}. Compare Greenland with Africa.",
+        "tr": "{action:mActionZoomFullExtent} düğmesine basılır. Grönland ile Afrika karşılaştırılır."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+Shift+F.",
+        "tr": "Klavye kısayolu Ctrl+Shift+F."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionZoomFullExtent"
+        }
+      ],
+      "check": {
+        "type": "full_view"
+      }
+    },
+    {
+      "title": {
+        "en": "What has grown?",
+        "tr": "Neler büyüdü?"
+      },
+      "text": {
+        "en": "Which places grew the most compared with the previous map?",
+        "tr": "Önceki haritaya göre en çok nereler büyüdü?"
+      },
+      "hint": {
+        "en": "Compare Norway and Canada with the countries on the equator.",
+        "tr": "Norveç ve Kanada, ekvatordaki ülkelerle karşılaştırılır."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Those near the equator",
+            "tr": "Ekvatora yakın yerler",
+            "why": {
+              "en": "The Democratic Republic of the Congo is drawn at almost its true size.",
+              "tr": "Demokratik Kongo Cumhuriyeti neredeyse gerçek boyunda çizilir."
+            }
+          },
+          {
+            "en": "Those far from the equator",
+            "tr": "Ekvatora uzak yerler"
+          },
+          {
+            "en": "All of them equally",
+            "tr": "Hepsi aynı ölçüde",
+            "why": {
+              "en": "Then the proportions would stay the same. Look at Greenland again.",
+              "tr": "Öyle olsa oranlar aynı kalırdı. Grönland'a bir daha bakılır."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. This system stretches more and more toward the poles. Norway is drawn about 9 times and Greenland about 16 times its true area.",
+          "tr": "Doğru. Bu sistem kutuplara doğru gittikçe daha çok esnetir. Norveç gerçek alanının yaklaşık 9, Grönland yaklaşık 16 katı çizilir."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "Measuring",
+        "tr": "Ölçme"
+      },
+      "title": {
+        "en": "Open the expression window",
+        "tr": "İfade penceresini açma"
+      },
+      "text": {
+        "en": "The true areas are in the {word:area} field. They were measured on the round Earth, not on this map.\n\nExpressions can also calculate. Open {action:mActionSelectByExpression}; this time nothing will be selected.",
+        "tr": "Gerçek alanlar {word:area} alanında yazıyor. Bu haritada değil, yuvarlak dünya üzerinde ölçüldüler.\n\nİfadeler hesap da yapar. {action:mActionSelectByExpression} açılır, bu kez bir şey seçilmeyecek."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+F3.",
+        "tr": "Klavye kısayolu Ctrl+F3."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionSelectByExpression"
+        }
+      ],
+      "check": {
+        "type": "window",
+        "name": "QgsExpressionSelectionDialogBase",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "Add up Africa",
+        "tr": "Afrika'yı toplama"
+      },
+      "text": {
+        "en": "The question: what is the total area of the countries in Africa?\n\n`sum(\"{word:area}\", filter:=\"{word:continent}\" = '{word:africa}')`\n\nIn plain words: **add up** the areas, but only of the rows whose continent is equal to Africa. **sum** means total, **filter** chooses the rows.\n\nThere is no button to press at the end. The result appears by itself in the preview line under the box.",
+        "tr": "Soru: Afrika'daki ülkelerin toplam alanı ne kadar?\n\n`sum(\"{word:area}\", filter:=\"{word:continent}\" = '{word:africa}')`\n\nOkunuşu: alanları **topla**, ama yalnızca kıtası Afrika'ya eşit olan satırları. **sum** toplam demektir, **filter** hangi satırların katılacağını seçer.\n\nSonunda basılacak bir düğme yok. Sonuç, kutunun altındaki önizleme satırında kendiliğinden görünür."
+      },
+      "hint": {
+        "en": "The word filter is followed by a colon and an equals sign.",
+        "tr": "filter sözcüğünden sonra iki nokta ve eşittir var."
+      },
+      "targets": [
+        {
+          "type": "build",
+          "window": "QgsExpressionSelectionDialogBase",
+          "parts": [
+            {
+              "function": "sum",
+              "why": {
+                "en": "sum means total: it adds up a field.",
+                "tr": "sum toplam demektir, bir alanı toplar."
+              }
+            },
+            {
+              "field": "area",
+              "why": {
+                "en": "The field to add up.",
+                "tr": "Toplanacak alan."
+              }
+            },
+            {
+              "type": ", filter:=",
+              "why": {
+                "en": "From here on: which rows are included.",
+                "tr": "Buradan sonrası: hangi satırlar katılacak."
+              }
+            },
+            {
+              "field": "continent",
+              "why": {
+                "en": "The continent is written in this field.",
+                "tr": "Kıta bu alanda yazıyor."
+              }
+            },
+            {
+              "key": "=",
+              "why": {
+                "en": "Exactly this value is wanted.",
+                "tr": "Tam olarak bu değer aranıyor."
+              }
+            },
+            {
+              "value": "africa",
+              "why": {
+                "en": "Only the rows with this value are added.",
+                "tr": "Yalnızca bu değeri taşıyan satırlar toplanır."
+              }
+            },
+            {
+              "key": ")",
+              "why": {
+                "en": "Closes the bracket opened by sum.",
+                "tr": "sum ile açılan parantezi kapatır."
+              }
+            }
+          ]
+        },
+        {
+          "type": "action",
+          "name": "mActionSelectByExpression"
+        }
+      ],
+      "check": {
+        "type": "expression_value",
+        "window": "QgsExpressionSelectionDialogBase",
+        "layer": "countries",
+        "expression": "sum(\"{word:area}\", filter:=\"{word:continent}\" = '{word:africa}')"
+      }
+    },
+    {
+      "title": {
+        "en": "The area of Africa",
+        "tr": "Afrika'nın alanı"
+      },
+      "text": {
+        "en": "The result is in the framed **preview** line, in square kilometres. How large is Africa?",
+        "tr": "Sonuç, çerçeveli **önizleme** satırında, kilometrekare olarak yazıyor. Afrika ne kadar büyük?"
+      },
+      "hint": {
+        "en": "The number is in square kilometres.",
+        "tr": "Sayı kilometrekare olarak yazar."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "window": "QgsExpressionSelectionDialogBase",
+          "widget": "mExpressionPreviewWidget",
+          "note": {
+            "en": "The result of the expression is here, in km². The answer is chosen in the panel.",
+            "tr": "İfadenin sonucu burada, km² olarak. Cevap panelden seçilir."
+          }
+        },
+        {
+          "type": "action",
+          "name": "mActionSelectByExpression"
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "About 3 million km²",
+            "tr": "Yaklaşık 3 milyon km²",
+            "why": {
+              "en": "Count the digits: the sum has eight.",
+              "tr": "Basamaklar sayılır: toplam sekiz basamaklı."
+            }
+          },
+          {
+            "en": "About 30 million km²",
+            "tr": "Yaklaşık 30 milyon km²"
+          },
+          {
+            "en": "About 135 million km²",
+            "tr": "Yaklaşık 135 milyon km²",
+            "why": {
+              "en": "That is the sum of all countries on the map. The filter is missing.",
+              "tr": "Bu, haritadaki bütün ülkelerin toplamı. Filtre eksik."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right, 29.9 million km².",
+          "tr": "Doğru, 29,9 milyon km²."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Greenland and Africa",
+        "tr": "Grönland ve Afrika"
+      },
+      "text": {
+        "en": "Greenland is 2.2 million km². How many times larger is Africa?\n\nThe expression window can be closed now.",
+        "tr": "Grönland 2,2 milyon km². Afrika kaç kat büyük?\n\nİfade penceresi artık kapatılabilir."
+      },
+      "hint": {
+        "en": "Divide 29.9 by 2.2.",
+        "tr": "29,9 sayısı 2,2'ye bölünür."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "They are about the same",
+            "tr": "Yaklaşık aynılar",
+            "why": {
+              "en": "They only look the same on this map.",
+              "tr": "Yalnızca bu haritada aynı görünüyorlar."
+            }
+          },
+          {
+            "en": "About 3 times",
+            "tr": "Yaklaşık 3 kat",
+            "why": {
+              "en": "Three Greenlands are 6.6 million km², less than a quarter of Africa.",
+              "tr": "Üç Grönland 6,6 milyon km² eder, Afrika'nın dörtte birinden az."
+            }
+          },
+          {
+            "en": "About 14 times",
+            "tr": "Yaklaşık 14 kat"
+          }
+        ],
+        "answer": 2,
+        "explain": {
+          "en": "Right. The map made them look equal, the numbers do not.",
+          "tr": "Doğru. Harita ikisini eşit gösterdi, sayılar göstermiyor."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "The right system",
+        "tr": "Doğru sistem"
+      },
+      "title": {
+        "en": "A map that keeps area",
+        "tr": "Alanı koruyan harita"
+      },
+      "text": {
+        "en": "Click the coordinate system at the bottom right again and choose **EPSG:8857**, Equal Earth.\n\nIt is an equal-area system: everything is drawn at the same area scale.",
+        "tr": "Sağ alttaki koordinat sistemine yeniden tıklanıp **EPSG:8857**, Equal Earth seçilir.\n\nBu, alanı koruyan bir sistemdir: her yer aynı alan ölçeğiyle çizilir."
+      },
+      "hint": {
+        "en": "Type 8857 in the filter and select the row with the code.",
+        "tr": "Filtreye 8857 yazılıp kodun olduğu satır seçilir."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "window": "QgsProjectPropertiesBase",
+          "widget": "leSearch",
+          "until": "8857"
+        },
+        {
+          "type": "crs",
+          "code": "EPSG:8857"
+        },
+        {
+          "type": "dialog",
+          "window": "QgsProjectPropertiesBase",
+          "widget": "ok"
+        },
+        {
+          "type": "area",
+          "name": "crs"
+        }
+      ],
+      "check": {
+        "type": "project_crs",
+        "code": "EPSG:8857"
+      }
+    },
+    {
+      "title": {
+        "en": "Compare again",
+        "tr": "Yeniden karşılaştırma"
+      },
+      "text": {
+        "en": "Click {action:mActionZoomFullExtent}. Now Greenland is as small next to Africa as the numbers say.",
+        "tr": "{action:mActionZoomFullExtent} düğmesine basılır. Grönland artık Afrika'nın yanında sayıların söylediği kadar küçük."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+Shift+F.",
+        "tr": "Klavye kısayolu Ctrl+Shift+F."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionZoomFullExtent"
+        }
+      ],
+      "check": {
+        "type": "full_view"
+      }
+    },
+    {
+      "title": {
+        "en": "What was given up?",
+        "tr": "Neyden vazgeçildi?"
+      },
+      "text": {
+        "en": "The areas are right now. What is stretched instead?",
+        "tr": "Alanlar artık doğru. Bunun yerine ne esnedi?"
+      },
+      "hint": {
+        "en": "Look at Alaska, eastern Russia and New Zealand.",
+        "tr": "Alaska'ya, Rusya'nın doğusuna ve Yeni Zelanda'ya bakılır."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Nothing, this map is perfect",
+            "tr": "Hiçbir şey, bu harita kusursuz",
+            "why": {
+              "en": "No flat map is. Look at the shapes near the edges.",
+              "tr": "Düz haritaların hiçbiri kusursuz değildir. Kenarlardaki şekillere bakılır."
+            }
+          },
+          {
+            "en": "The shapes, mostly near the edges",
+            "tr": "Şekiller, en çok kenarlarda"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. One map cannot keep all areas and all shapes. The system is chosen for the job.",
+          "tr": "Doğru. Tek bir harita hem bütün alanları hem bütün şekilleri koruyamaz. Sistem, yapılacak işe göre seçilir."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Did the file change?",
+        "tr": "Dosya değişti mi?"
+      },
+      "text": {
+        "en": "The project system changed twice. What happened to the coordinates in the {word:countries} file?",
+        "tr": "Projenin sistemi iki kez değişti. {word:countries} dosyasındaki koordinatlara ne oldu?"
+      },
+      "hint": {
+        "en": "Hold the mouse over the layer name. Its own system is shown there.",
+        "tr": "Fare katman adının üstünde bekletilir. Katmanın kendi sistemi orada yazar."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "They were converted twice",
+            "tr": "İki kez dönüştürüldüler",
+            "why": {
+              "en": "The file was never written. Only the drawing was converted.",
+              "tr": "Dosyaya hiç yazılmadı. Yalnızca çizim dönüştürüldü."
+            }
+          },
+          {
+            "en": "Nothing, only the drawing changed",
+            "tr": "Hiçbir şey, yalnızca çizim değişti"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. The **layer** keeps its own system, EPSG:4326, in degrees. The **project** system decides how it is drawn, and QGIS converts while drawing.",
+          "tr": "Doğru. **Katman** kendi sistemini korur: EPSG:4326, birimi derece. **Proje** sistemi nasıl çizileceğini belirler, QGIS çizerken dönüştürür."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Which system for which job?",
+        "tr": "Hangi iş için hangi sistem?"
+      },
+      "text": {
+        "en": "Forest areas of countries will be compared on a map. Which system suits it?",
+        "tr": "Ülkelerin orman alanları bir haritada karşılaştırılacak. Hangi sistem uyar?"
+      },
+      "hint": {
+        "en": "What must not be stretched in this map?",
+        "tr": "Bu haritada neyin esnememesi gerekir?"
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "EPSG:3857, the web map system",
+            "tr": "EPSG:3857, web haritası sistemi",
+            "why": {
+              "en": "Northern forests would look far larger than they are.",
+              "tr": "Kuzeydeki ormanlar olduğundan çok daha büyük görünür."
+            }
+          },
+          {
+            "en": "An equal-area system",
+            "tr": "Alanı koruyan bir sistem"
+          },
+          {
+            "en": "It makes no difference",
+            "tr": "Fark etmez",
+            "why": {
+              "en": "The numbers would stay right, but the eye would compare the wrong sizes.",
+              "tr": "Sayılar doğru kalır, ama göz yanlış büyüklükleri karşılaştırır."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. Equal-area for comparing areas, EPSG:3857 as a background for web maps. For measuring in a city or region, a local system in metres, such as the UTM zone of that place.",
+          "tr": "Doğru. Alan karşılaştırmada alanı koruyan sistem, web haritalarına altlık olarak EPSG:3857 kullanılır. Bir şehirde ya da bölgede ölçüm için oranın UTM dilimi gibi metre birimli yerel bir sistem seçilir."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "title": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "text": {
+        "en": "There is no frame this time.\n\nFind the total area of **{word:south_america}** in the expression window.",
+        "tr": "Bu kez çerçeve yok.\n\nİfade penceresinde **{word:south_america}** kıtasının toplam alanı bulunur."
+      },
+      "hint": {
+        "en": "Only the continent has to change: `sum(\"{word:area}\", filter:=\"{word:continent}\" = '{word:south_america}')`",
+        "tr": "Yalnızca kıta değişmeli: `sum(\"{word:area}\", filter:=\"{word:continent}\" = '{word:south_america}')`"
+      },
+      "targets": [],
+      "check": {
+        "type": "expression_value",
+        "window": "QgsExpressionSelectionDialogBase",
+        "layer": "countries",
+        "expression": "sum(\"{word:area}\", filter:=\"{word:continent}\" = '{word:south_america}')"
+      }
+    },
+    {
+      "title": {
+        "en": "And how many Greenlands?",
+        "tr": "Kaç Grönland eder?"
+      },
+      "text": {
+        "en": "How many times the area of Greenland (2.2 million km²) is South America?",
+        "tr": "Güney Amerika, Grönland'ın (2,2 milyon km²) kaç katı?"
+      },
+      "hint": {
+        "en": "Read the new sum and divide it by 2.2 million.",
+        "tr": "Yeni toplam okunup 2,2 milyona bölünür."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "window": "QgsExpressionSelectionDialogBase",
+          "widget": "mExpressionPreviewWidget",
+          "note": {
+            "en": "The new total is here. The answer is chosen in the panel.",
+            "tr": "Yeni toplam burada. Cevap panelden seçilir."
+          }
+        },
+        {
+          "type": "action",
+          "name": "mActionSelectByExpression"
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "About 2 times",
+            "tr": "Yaklaşık 2 kat",
+            "why": {
+              "en": "Two Greenlands are 4.4 million km². Read the sum again.",
+              "tr": "İki Grönland 4,4 milyon km² eder. Toplam yeniden okunur."
+            }
+          },
+          {
+            "en": "About 8 times",
+            "tr": "Yaklaşık 8 kat"
+          },
+          {
+            "en": "About 14 times",
+            "tr": "Yaklaşık 14 kat",
+            "why": {
+              "en": "That was Africa. The filter has to say South America.",
+              "tr": "O Afrika'ydı. Filtrede Güney Amerika yazmalı."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right, 17.6 million km². On the web map Greenland is drawn larger than the whole continent.",
+          "tr": "Doğru, 17,6 milyon km². Web haritasında ise Grönland bütün kıtadan büyük çizilir."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Save the project",
+        "tr": "Projeyi kaydetme"
+      },
+      "text": {
+        "en": "Click {action:mActionSaveProject}. The coordinate system is saved with the project.",
+        "tr": "{action:mActionSaveProject} düğmesine basılır. Koordinat sistemi de projeyle birlikte kaydedilir."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+S.",
+        "tr": "Klavye kısayolu Ctrl+S."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionSaveProject"
+        }
+      ],
+      "check": {
+        "type": "project_saved"
+      }
+    },
+    {
+      "section": {
+        "en": "Summary",
+        "tr": "Özet"
+      },
+      "title": {
+        "en": "What to remember",
+        "tr": "Akılda kalacaklar"
+      },
+      "text": {
+        "en": "**Every flat map stretches something**\n**Layer system:** how the coordinates in the file are written\n**Project system:** how the map is drawn\n**EPSG:3857:** for web backgrounds, not for comparing areas\n**sum(field, filter):** adds up a field for the chosen rows\n\nThis layer is in degrees. The next lesson measures 500 kilometres around a city, and degrees will not do.",
+        "tr": "**Her düz harita bir şeyi esnetir**\n**Katman sistemi:** dosyadaki koordinatların nasıl yazıldığı\n**Proje sistemi:** haritanın nasıl çizildiği\n**EPSG:3857:** web altlığı için, alan karşılaştırmak için değil\n**sum(alan, filter):** bir alanı istenen satırlar için toplar\n\nBu katmanın birimi derece. Sonraki derste bir şehrin 500 kilometre çevresi ölçülecek, derece orada işe yaramayacak."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      }
+    }
+  ]
+}

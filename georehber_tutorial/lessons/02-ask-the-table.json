@@ -1,0 +1,900 @@
+{
+  "id": "ask-the-table",
+  "order": 2,
+  "minutes": 20,
+  "title": {
+    "en": "Asking the table",
+    "tr": "Tabloya soru sorma"
+  },
+  "summary": {
+    "en": "Which African countries have more than 50 million people? Read the attribute table, select with an expression and filter a layer.",
+    "tr": "Afrika'da nüfusu 50 milyonu geçen ülkeler hangileri? Öznitelik tablosunu okuma, ifadeyle seçme ve katmanı süzme."
+  },
+  "video": "",
+  "files": [
+    "countries",
+    "cities"
+  ],
+  "setup": [
+    {
+      "layer": "countries",
+      "color": "#C9D8E6",
+      "active": true
+    }
+  ],
+  "words": {
+    "countries": {
+      "en": "countries",
+      "tr": "ulkeler"
+    },
+    "cities": {
+      "en": "cities",
+      "tr": "sehirler"
+    },
+    "name": {
+      "en": "name",
+      "tr": "ad"
+    },
+    "continent": {
+      "en": "continent",
+      "tr": "kita"
+    },
+    "population": {
+      "en": "population",
+      "tr": "nufus"
+    },
+    "africa": {
+      "en": "Africa",
+      "tr": "Afrika"
+    },
+    "south_america": {
+      "en": "South America",
+      "tr": "Güney Amerika"
+    },
+    "europe": {
+      "en": "Europe",
+      "tr": "Avrupa"
+    },
+    "india": {
+      "en": "India",
+      "tr": "Hindistan"
+    }
+  },
+  "steps": [
+    {
+      "section": {
+        "en": "The table",
+        "tr": "Tablo"
+      },
+      "title": {
+        "en": "The question",
+        "tr": "Soru"
+      },
+      "text": {
+        "en": "Which African countries have more than 50 million people? The map alone cannot say. The answer is in the table behind it.\n\nEvery shape on the map has one row in that table. QGIS calls the shape and its row a **feature**. The columns are **fields**: name, continent, population, area.",
+        "tr": "Afrika'da nüfusu 50 milyonu geçen ülkeler hangileri? Haritaya bakarak söylenemez, cevap haritanın arkasındaki tabloda.\n\nHaritadaki her şeklin tabloda bir satırı vardır. QGIS şekil ile satırına birlikte **obje** (feature) der. Sütunlara **alan** (field) denir: ad, kıta, nüfus, yüzölçümü."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Open the table",
+        "tr": "Tabloyu açma"
+      },
+      "text": {
+        "en": "With {word:countries} selected in the {dock:Layers} panel, click {action:mActionOpenTable}.\n\nThe table opens in its own window. A click on the main window sends it to the back: it is not closed, only hidden. **Show me** brings it to the front.",
+        "tr": "{dock:Layers} panelinde {word:countries} seçiliyken {action:mActionOpenTable} düğmesine basılır.\n\nTablo ayrı bir pencerede açılır. Ana pencereye tıklanınca arkada kalır, kapanmış olmaz. **Göster** düğmesi onu öne getirir."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is F6.",
+        "tr": "Klavye kısayolu F6."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionOpenTable"
+        }
+      ],
+      "check": {
+        "type": "table_open",
+        "layer": "countries"
+      }
+    },
+    {
+      "title": {
+        "en": "Count the features",
+        "tr": "Obje sayısı"
+      },
+      "text": {
+        "en": "Each row of the table is one **feature**: one country on the map.\n\nThe number of features is in the title at the very top of the table window, after the words **Features Total**. How many are there?",
+        "tr": "Tablodaki her satır bir **obje**, haritadaki bir ülke. QGIS objeye İngilizcede **feature** der.\n\nObje sayısı, tablo penceresinin en üstündeki başlıkta **Features Total** yazısından sonra gelir. Kaç obje var?"
+      },
+      "hint": {
+        "en": "The framed line at the very top of the table window.",
+        "tr": "Tablo penceresinin en üstündeki çerçeveli satır."
+      },
+      "targets": [
+        {
+          "type": "table",
+          "part": "title",
+          "note": {
+            "en": "The number after **Features Total** is the number of features.",
+            "tr": "**Features Total** yazısından sonraki sayı obje sayısıdır."
+          }
+        },
+        {
+          "type": "action",
+          "name": "mActionOpenTable"
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "4",
+            "tr": "4",
+            "why": {
+              "en": "4 is the number of columns, the fields. Features are the rows.",
+              "tr": "4, sütunların yani alanların sayısı. Objeler satırlardır."
+            }
+          },
+          {
+            "en": "177",
+            "tr": "177"
+          },
+          {
+            "en": "243",
+            "tr": "243",
+            "why": {
+              "en": "243 is the number of cities, a different layer. Each layer has its own table.",
+              "tr": "243, şehirlerin sayısı. O ayrı bir katman, her katmanın kendi tablosu olur."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. 177 rows in the table, 177 shapes on the map.",
+          "tr": "Doğru. Tabloda 177 satır, haritada 177 obje var."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Text or number?",
+        "tr": "Metin mi, sayı mı?"
+      },
+      "text": {
+        "en": "Every field has a type. Text can be searched. Numbers can also be compared, added and averaged.\n\nWhich of these fields holds numbers?",
+        "tr": "Her alanın bir türü vardır. Metinde arama yapılır. Sayılar ayrıca karşılaştırılır, toplanır, ortalaması alınır.\n\nBu alanlardan hangisi sayı tutuyor?"
+      },
+      "hint": {
+        "en": "Numbers are aligned to the right in the table.",
+        "tr": "Tabloda sayılar sağa yaslıdır."
+      },
+      "targets": [
+        {
+          "type": "table",
+          "part": "headers",
+          "note": {
+            "en": "These are the field names. Look at the values under each.",
+            "tr": "Alanların adları burada. Altlarındaki değerlere bakılır."
+          }
+        },
+        {
+          "type": "action",
+          "name": "mActionOpenTable"
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "{word:name}",
+            "tr": "{word:name}",
+            "why": {
+              "en": "Names are text. They are aligned to the left.",
+              "tr": "Adlar metindir, sola yaslı durur."
+            }
+          },
+          {
+            "en": "{word:continent}",
+            "tr": "{word:continent}",
+            "why": {
+              "en": "Continent names are text. They are aligned to the left.",
+              "tr": "Kıta adları metindir, sola yaslı durur."
+            }
+          },
+          {
+            "en": "{word:population}",
+            "tr": "{word:population}"
+          }
+        ],
+        "answer": 2,
+        "explain": {
+          "en": "Right. That is why a question such as \"more than 50 million\" can be asked of this field.",
+          "tr": "Doğru. \"50 milyondan fazla\" gibi bir soru bu yüzden bu alana sorulabilir."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Sort by population",
+        "tr": "Nüfusa göre sıralama"
+      },
+      "text": {
+        "en": "Click the {word:population} heading until the largest number is at the top. Each click turns the order around.\n\nSorting changes only the view. The data stays as it is.",
+        "tr": "En büyük sayı üste gelene kadar {word:population} başlığına tıklanır. Her tıklama sırayı tersine çevirir.\n\nSıralama yalnızca görünümü değiştirir, veri aynı kalır."
+      },
+      "hint": {
+        "en": "The first click may put the smallest number on top. Click once more.",
+        "tr": "İlk tıklamada en küçük sayı üste gelebilir, bir kez daha tıklanır."
+      },
+      "targets": [
+        {
+          "type": "table",
+          "part": "header",
+          "field": "population"
+        },
+        {
+          "type": "action",
+          "name": "mActionOpenTable"
+        }
+      ],
+      "check": {
+        "type": "table_sorted",
+        "field": "population",
+        "descending": true
+      }
+    },
+    {
+      "title": {
+        "en": "Second place",
+        "tr": "İkinci sıra"
+      },
+      "text": {
+        "en": "According to this table, which country has the second largest population?",
+        "tr": "Bu tabloya göre nüfusu en büyük ikinci ülke hangisi?"
+      },
+      "hint": {
+        "en": "The framed row. The largest number must be at the top.",
+        "tr": "Çerçeveli satır. En büyük sayı en üstte olmalı."
+      },
+      "targets": [
+        {
+          "type": "table",
+          "part": "line",
+          "row": 1,
+          "note": {
+            "en": "The second row.",
+            "tr": "İkinci satır."
+          }
+        },
+        {
+          "type": "action",
+          "name": "mActionOpenTable"
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "{word:india}",
+            "tr": "{word:india}"
+          },
+          {
+            "en": "United States of America",
+            "tr": "Amerika Birleşik Devletleri",
+            "why": {
+              "en": "That is the third row, about 328 million.",
+              "tr": "O üçüncü sırada, yaklaşık 328 milyon."
+            }
+          },
+          {
+            "en": "Indonesia",
+            "tr": "Endonezya",
+            "why": {
+              "en": "That is the fourth row, about 271 million.",
+              "tr": "O dördüncü sırada, yaklaşık 271 milyon."
+            }
+          }
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Right. The figures are for 2019. India has passed China since then, so the date of the data is always worth checking.",
+          "tr": "Doğru. Sayılar 2019'a ait. Hindistan sonradan Çin'i geçti, bu yüzden verinin tarihine her zaman bakılır."
+        }
+      }
+    },
+    {
+      "section": {
+        "en": "Selection",
+        "tr": "Seçim"
+      },
+      "title": {
+        "en": "Select a row",
+        "tr": "Satır seçme"
+      },
+      "text": {
+        "en": "Click the row number to the left of {word:india}.\n\nThe row is highlighted and the same country turns yellow on the map. They are two views of one feature.",
+        "tr": "{word:india} satırının solundaki sıra numarasına tıklanır.\n\nSatır renklenir, aynı ülke haritada sarıya döner. İkisi aynı objenin iki görünümüdür."
+      },
+      "hint": {
+        "en": "Click the number at the start of the row, not the name.",
+        "tr": "Ülke adına değil, satır başındaki numaraya tıklanır."
+      },
+      "targets": [
+        {
+          "type": "table",
+          "part": "row",
+          "field": "name",
+          "word": "india"
+        },
+        {
+          "type": "action",
+          "name": "mActionOpenTable"
+        }
+      ],
+      "check": {
+        "type": "selection_is",
+        "layer": "countries",
+        "expression": "\"{word:name}\" = '{word:india}'"
+      }
+    },
+    {
+      "title": {
+        "en": "Find it on the map",
+        "tr": "Haritada bulma"
+      },
+      "text": {
+        "en": "Click {action:mActionZoomToSelected}. The map moves to the selected country.\n\nThis is the quickest way to find a row of the table on the map.",
+        "tr": "{action:mActionZoomToSelected} düğmesine basılır. Harita seçili ülkeye gider.\n\nTablodaki bir satırı haritada bulmanın en kısa yolu budur."
+      },
+      "hint": {
+        "en": "The table window can be closed now.",
+        "tr": "Tablo penceresi artık kapatılabilir."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionZoomToSelected"
+        }
+      ],
+      "check": {
+        "type": "zoomed_to_selection",
+        "layer": "countries"
+      }
+    },
+    {
+      "title": {
+        "en": "Back to the whole world",
+        "tr": "Bütün dünyaya dönme"
+      },
+      "text": {
+        "en": "Click {action:mActionZoomFullExtent}. The next answers are spread over whole continents, so the map has to show all of it.",
+        "tr": "{action:mActionZoomFullExtent} düğmesine basılır. Sıradaki cevaplar kıtalara yayılıyor, bu yüzden haritanın tamamı görünmeli."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+Shift+F.",
+        "tr": "Klavye kısayolu Ctrl+Shift+F."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionZoomFullExtent"
+        }
+      ],
+      "check": {
+        "type": "zoomed_out",
+        "min_width": 300
+      }
+    },
+    {
+      "section": {
+        "en": "Expressions",
+        "tr": "İfadeler"
+      },
+      "title": {
+        "en": "How a question is written",
+        "tr": "Soru nasıl yazılır?"
+      },
+      "text": {
+        "en": "Computers want questions in a fixed form: **field, sign, value**. QGIS and SQL databases share these signs:\n\n**=** is equal to\n**>** is greater than\n**<** is less than\n**AND** both conditions are true\n**OR** at least one of them is true\n\n`\"{word:population}\" > 1000000` reads: is the population greater than one million? For each feature the answer is yes or no. The ones with yes are selected.",
+        "tr": "Bilgisayara soru belli bir düzende sorulur: **alan, işaret, değer**. QGIS ve SQL veri tabanları aynı işaretleri kullanır:\n\n**=** eşittir\n**>** büyüktür\n**<** küçüktür\n**AND** ve: iki koşul da doğru\n**OR** veya: en az biri doğru\n\n`\"{word:population}\" > 1000000` şöyle okunur: nüfusu bir milyondan büyük mü? Her obje için cevap evet ya da hayırdır, evet olanlar seçilir."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Open the expression window",
+        "tr": "İfade penceresini açma"
+      },
+      "text": {
+        "en": "Clicking rows one by one does not work for 177 countries. The question is written as an **expression** and QGIS checks it for every feature.\n\nClick {action:mActionSelectByExpression}.",
+        "tr": "177 ülkede tek tek satır tıklanmaz. Soru bir **ifade** olarak yazılır, QGIS bunu her obje için denetler.\n\n{action:mActionSelectByExpression} açılır."
+      },
+      "hint": {
+        "en": "If the button belongs to a group, press the small arrow at its right and choose from the list. Shortcut: Ctrl+F3.",
+        "tr": "Düğme bir grubun içindeyse sağındaki küçük oka basılır, açılan listeden seçilir. Kısayol: Ctrl+F3."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionSelectByExpression"
+        }
+      ],
+      "check": {
+        "type": "window",
+        "name": "QgsExpressionSelectionDialogBase",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "Select Africa",
+        "tr": "Afrika'yı seçme"
+      },
+      "text": {
+        "en": "The question: which countries are in Africa?\n\n`\"{word:continent}\" = '{word:africa}'`\n\nIn plain words: the continent **is equal to** Africa. The sign is **=** because an exact match is wanted.\n\nThe frame shows the parts in order. Double quotes mark a **field name**, single quotes a **text value**.",
+        "tr": "Soru: Hangi ülkeler Afrika'da?\n\n`\"{word:continent}\" = '{word:africa}'`\n\nOkunuşu: kıtası Afrika'ya **eşit** olanlar. Birebir aynı değer arandığı için işaret **=**.\n\nÇerçeve parçaları sırayla gösterir. Çift tırnak **alan adını**, tek tırnak **metin değerini** gösterir."
+      },
+      "hint": {
+        "en": "The expression can also be typed.",
+        "tr": "İfade elle de yazılabilir."
+      },
+      "targets": [
+        {
+          "type": "build",
+          "window": "QgsExpressionSelectionDialogBase",
+          "parts": [
+            {
+              "field": "continent",
+              "why": {
+                "en": "The continent is written in this field.",
+                "tr": "Kıta bu alanda yazıyor."
+              }
+            },
+            {
+              "key": "=",
+              "why": {
+                "en": "Exactly this value is wanted.",
+                "tr": "Tam olarak bu değer aranıyor."
+              }
+            },
+            {
+              "value": "africa",
+              "why": {
+                "en": "The value to look for. Text goes in single quotes.",
+                "tr": "Aranan değer. Metin tek tırnak içinde yazılır."
+              }
+            }
+          ]
+        },
+        {
+          "type": "dialog",
+          "window": "QgsExpressionSelectionDialogBase",
+          "widget": "mButtonSelect"
+        },
+        {
+          "type": "action",
+          "name": "mActionSelectByExpression"
+        }
+      ],
+      "check": {
+        "type": "selection_is",
+        "layer": "countries",
+        "expression": "\"{word:continent}\" = '{word:africa}'"
+      }
+    },
+    {
+      "title": {
+        "en": "Add the second condition",
+        "tr": "İkinci koşulu ekleme"
+      },
+      "text": {
+        "en": "Now only the African countries with more than 50 million people:\n\n`\"{word:continent}\" = '{word:africa}'`\n`AND \"{word:population}\" > 50000000`\n\nIn plain words: the continent is Africa **and** the population is greater than 50 million. **AND** because both must be true. **>** because larger numbers are wanted, not exactly 50 million.\n\nThe number is typed without quotes: it is a number, not text.",
+        "tr": "Şimdi yalnızca nüfusu 50 milyonu geçen Afrika ülkeleri:\n\n`\"{word:continent}\" = '{word:africa}'`\n`AND \"{word:population}\" > 50000000`\n\nOkunuşu: kıtası Afrika olan **ve** nüfusu 50 milyondan büyük olanlar. İki koşul birden arandığı için **AND**. Tam 50 milyon değil, daha büyükler arandığı için **>**.\n\nSayı tırnaksız yazılır, çünkü metin değil."
+      },
+      "hint": {
+        "en": "50 million has seven zeros: 50000000.",
+        "tr": "50 milyonda yedi sıfır var: 50000000."
+      },
+      "targets": [
+        {
+          "type": "build",
+          "window": "QgsExpressionSelectionDialogBase",
+          "parts": [
+            {
+              "field": "continent",
+              "why": {
+                "en": "The continent is written in this field.",
+                "tr": "Kıta bu alanda yazıyor."
+              }
+            },
+            {
+              "key": "=",
+              "why": {
+                "en": "Exactly this value is wanted.",
+                "tr": "Tam olarak bu değer aranıyor."
+              }
+            },
+            {
+              "value": "africa"
+            },
+            {
+              "key": "AND",
+              "why": {
+                "en": "**and**: the next condition must be true as well.",
+                "tr": "**ve**: sonraki koşul da doğru olmalı."
+              }
+            },
+            {
+              "field": "population",
+              "why": {
+                "en": "The second condition is about this field.",
+                "tr": "İkinci koşul bu alanla ilgili."
+              }
+            },
+            {
+              "key": ">",
+              "why": {
+                "en": "Greater than. With = only exactly 50 million would be found.",
+                "tr": "Büyüktür. = yazılsaydı yalnızca tam 50 milyon aranırdı."
+              }
+            },
+            {
+              "type": "50000000",
+              "why": {
+                "en": "50 million, with seven zeros and no separators.",
+                "tr": "50 milyon. Yedi sıfır var, nokta konmaz."
+              }
+            }
+          ]
+        },
+        {
+          "type": "dialog",
+          "window": "QgsExpressionSelectionDialogBase",
+          "widget": "mButtonSelect"
+        },
+        {
+          "type": "action",
+          "name": "mActionSelectByExpression"
+        }
+      ],
+      "check": {
+        "type": "selection_is",
+        "layer": "countries",
+        "expression": "\"{word:continent}\" = '{word:africa}' AND \"{word:population}\" > 50000000"
+      }
+    },
+    {
+      "title": {
+        "en": "The answer",
+        "tr": "Cevap"
+      },
+      "text": {
+        "en": "The selected countries are the answer to the question. How many are there?\n\nThe message above the map and the title of the table both show the number.",
+        "tr": "Seçilen ülkeler baştaki sorunun cevabı. Kaç tane var?\n\nHaritanın üstündeki iletide ve tablonun başlığında sayı yazar."
+      },
+      "hint": {
+        "en": "With the table open, read the number after Selected in its title.",
+        "tr": "Tablo açıkken başlığındaki Selected sayısı okunur."
+      },
+      "targets": [
+        {
+          "type": "table",
+          "part": "title",
+          "note": {
+            "en": "The number after **Selected** is the number of selected features.",
+            "tr": "**Selected** yazısından sonraki sayı seçili obje sayısıdır."
+          }
+        },
+        {
+          "type": "action",
+          "name": "mActionOpenTable"
+        }
+      ],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "51",
+            "tr": "51",
+            "why": {
+              "en": "51 is all of Africa, before the population condition.",
+              "tr": "51, nüfus koşulu eklenmeden önceki bütün Afrika."
+            }
+          },
+          {
+            "en": "7",
+            "tr": "7"
+          },
+          {
+            "en": "28",
+            "tr": "28",
+            "why": {
+              "en": "28 is the number for the whole world. The continent condition is missing.",
+              "tr": "28, bütün dünya için çıkan sayı. Kıta koşulu eksik."
+            }
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right: Nigeria, Ethiopia, Egypt, DR Congo, South Africa, Tanzania and Kenya.",
+          "tr": "Doğru: Nijerya, Etiyopya, Mısır, Demokratik Kongo, Güney Afrika, Tanzanya ve Kenya."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "AND or OR?",
+        "tr": "AND mi, OR mu?"
+      },
+      "text": {
+        "en": "**AND** wants both conditions, **OR** is content with one.\n\nIf **OR** were written instead of **AND**, how would the number of selected countries change?",
+        "tr": "**AND** iki koşulu birden ister, **OR** birinin doğru olmasını yeterli bulur.\n\n**AND** yerine **OR** yazılsaydı seçilen ülke sayısı nasıl değişirdi?"
+      },
+      "hint": {
+        "en": "It can be tried in the expression window.",
+        "tr": "İfade penceresinde denenebilir."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "It would rise",
+            "tr": "Artardı"
+          },
+          {
+            "en": "It would fall",
+            "tr": "Azalırdı",
+            "why": {
+              "en": "OR is easier to satisfy: one true condition is enough.",
+              "tr": "OR'u sağlamak daha kolaydır, tek koşulun doğru olması yeter."
+            }
+          },
+          {
+            "en": "It would stay the same",
+            "tr": "Aynı kalırdı",
+            "why": {
+              "en": "Small African countries and large countries elsewhere would now be included.",
+              "tr": "Afrika'nın küçük ülkeleri ve başka kıtaların büyük ülkeleri de girerdi."
+            }
+          }
+        ],
+        "answer": 0,
+        "explain": {
+          "en": "Right. Every African country and every country above 50 million would be selected, including China and Brazil.",
+          "tr": "Doğru. Bütün Afrika ülkeleri ve 50 milyonu geçen bütün ülkeler seçilirdi, Çin ve Brezilya da."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "text": {
+        "en": "There is no frame this time.\n\nSelect the countries in **{word:south_america}** with **fewer than 10 million** people. There are five.",
+        "tr": "Bu kez çerçeve yok.\n\n**{word:south_america}** kıtasında nüfusu **10 milyondan az** olan ülkeler seçilir. Beş tane var."
+      },
+      "hint": {
+        "en": "Less than is written with <. The expression: `\"{word:continent}\" = '{word:south_america}' AND \"{word:population}\" < 10000000`",
+        "tr": "Küçüktür işareti <. İfade: `\"{word:continent}\" = '{word:south_america}' AND \"{word:population}\" < 10000000`"
+      },
+      "targets": [],
+      "check": {
+        "type": "selection_is",
+        "layer": "countries",
+        "expression": "\"{word:continent}\" = '{word:south_america}' AND \"{word:population}\" < 10000000"
+      }
+    },
+    {
+      "title": {
+        "en": "Clear the selection",
+        "tr": "Seçimi temizleme"
+      },
+      "text": {
+        "en": "Many tools work only on the selected features when there is a selection. A forgotten selection is a common reason for wrong results.\n\nClick {action:mActionDeselectAll}.",
+        "tr": "Seçim varken birçok araç yalnızca seçili objelerle çalışır. Unutulan seçim, yanlış sonuçların sık görülen nedenidir.\n\n{action:mActionDeselectAll} düğmesine basılır."
+      },
+      "hint": {
+        "en": "The expression window can be closed.",
+        "tr": "İfade penceresi kapatılabilir."
+      },
+      "targets": [
+        {
+          "type": "action",
+          "name": "mActionDeselectAll"
+        }
+      ],
+      "check": {
+        "type": "selection_empty",
+        "layer": "countries"
+      }
+    },
+    {
+      "section": {
+        "en": "Filter",
+        "tr": "Süzgeç"
+      },
+      "title": {
+        "en": "Open the filter",
+        "tr": "Süzgeci açma"
+      },
+      "text": {
+        "en": "A selection marks features. A **filter** hides all the others: they leave the map, the table and the calculations.\n\nWith {word:countries} selected in the panel, open {path:mActionLayerSubsetString}",
+        "tr": "Seçim objeleri işaretler. **Süzgeç** ise geri kalanı gizler: haritada, tabloda ve hesaplarda görünmezler.\n\nPanelde {word:countries} seçiliyken {path:mActionLayerSubsetString} açılır."
+      },
+      "hint": {
+        "en": "The keyboard shortcut is Ctrl+F.",
+        "tr": "Klavye kısayolu Ctrl+F."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "mActionLayerSubsetString"
+        }
+      ],
+      "check": {
+        "type": "window",
+        "name": "QgsQueryBuilderBase",
+        "visible": true
+      }
+    },
+    {
+      "title": {
+        "en": "Show only Europe",
+        "tr": "Yalnızca Avrupa"
+      },
+      "text": {
+        "en": "The same form again: field, sign, value. In plain words: keep those whose continent is equal to Europe.\n\n`\"{word:continent}\" = '{word:europe}'`\n\nWhen the text is complete, press OK.",
+        "tr": "Yine aynı düzen: alan, işaret, değer. Okunuşu: kıtası Avrupa'ya eşit olanlar kalsın.\n\n`\"{word:continent}\" = '{word:europe}'`\n\nYazı tamamlanınca Tamam'a basılır."
+      },
+      "hint": {
+        "en": "The expression can also be typed.",
+        "tr": "İfade elle de yazılabilir."
+      },
+      "targets": [
+        {
+          "type": "build",
+          "window": "QgsQueryBuilderBase",
+          "parts": [
+            {
+              "field": "continent",
+              "why": {
+                "en": "The continent is written in this field.",
+                "tr": "Kıta bu alanda yazıyor."
+              }
+            },
+            {
+              "key": "=",
+              "why": {
+                "en": "Exactly this value is wanted.",
+                "tr": "Tam olarak bu değer aranıyor."
+              }
+            },
+            {
+              "value": "europe",
+              "why": {
+                "en": "The features with this value stay.",
+                "tr": "Bu değeri taşıyan objeler kalır."
+              }
+            }
+          ]
+        },
+        {
+          "type": "dialog",
+          "window": "QgsQueryBuilderBase",
+          "widget": "ok"
+        },
+        {
+          "type": "menu",
+          "item": "mActionLayerSubsetString"
+        }
+      ],
+      "check": {
+        "type": "filtered",
+        "layer": "countries",
+        "count": 39
+      }
+    },
+    {
+      "title": {
+        "en": "Where did they go?",
+        "tr": "Diğerleri nerede?"
+      },
+      "text": {
+        "en": "39 countries are left on the map. What happened to the other 138?",
+        "tr": "Haritada 39 ülke kaldı. Diğer 138 ülkeye ne oldu?"
+      },
+      "hint": {
+        "en": "A small filter icon has appeared next to the layer name.",
+        "tr": "Katman adının yanında küçük bir süzgeç simgesi belirdi."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "They were deleted from the file",
+            "tr": "Dosyadan silindiler",
+            "why": {
+              "en": "A filter never changes the file.",
+              "tr": "Süzgeç dosyayı değiştirmez."
+            }
+          },
+          {
+            "en": "They are hidden, the file is unchanged",
+            "tr": "Gizlendiler, dosya aynı"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. The filter belongs to the layer in this project. The icon next to the name is a reminder that it is on.\n\nThe small shape left in South America is French Guiana. It is part of France, so it belongs to the same feature.",
+          "tr": "Doğru. Süzgeç yalnızca bu projedeki katmana aittir. Adın yanındaki simge açık olduğunu hatırlatır.\n\nGüney Amerika'da kalan küçük şekil Fransız Guyanası. Fransa'nın parçası olduğu için aynı objeye ait."
+        }
+      }
+    },
+    {
+      "title": {
+        "en": "Remove the filter",
+        "tr": "Süzgeci kaldırma"
+      },
+      "text": {
+        "en": "Open the same window again, empty the box and press OK. All countries come back.",
+        "tr": "Aynı pencere yeniden açılır, kutu boşaltılıp Tamam'a basılır. Bütün ülkeler geri gelir."
+      },
+      "hint": {
+        "en": "The filter icon next to the layer name also opens the window.",
+        "tr": "Katman adının yanındaki süzgeç simgesi de pencereyi açar."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "window": "QgsQueryBuilderBase",
+          "widget": "editor",
+          "until": ""
+        },
+        {
+          "type": "dialog",
+          "window": "QgsQueryBuilderBase",
+          "widget": "ok"
+        },
+        {
+          "type": "menu",
+          "item": "mActionLayerSubsetString"
+        }
+      ],
+      "check": {
+        "type": "unfiltered",
+        "layer": "countries"
+      }
+    },
+    {
+      "title": {
+        "en": "What to remember",
+        "tr": "Akılda kalacaklar"
+      },
+      "text": {
+        "en": "**Feature and field:** a row and a column, a shape and what is known about it\n**Quotes:** double for field names, single for text\n**AND, OR:** both conditions, or at least one\n**Selection:** marks features, clear it when done\n**Filter:** hides the rest, the file does not change\n\nIn the next lesson these numbers become colours on the map.",
+        "tr": "**Obje ve alan:** satır ve sütun, bir şekil ve onun bilgisi\n**Tırnaklar:** alan adında çift, metinde tek\n**AND, OR:** iki koşul birden ya da en az biri\n**Seçim:** objeleri işaretler, iş bitince temizlenir\n**Süzgeç:** geri kalanı gizler, dosya değişmez\n\nSonraki derste bu sayılar haritada renge dönüşecek."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      }
+    }
+  ]
+}

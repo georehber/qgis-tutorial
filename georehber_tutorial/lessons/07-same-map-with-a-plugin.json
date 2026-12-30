@@ -1,0 +1,737 @@
+{
+  "id": "same-map-with-a-plugin",
+  "order": 7,
+  "minutes": 15,
+  "title": {
+    "en": "The same map with a plugin",
+    "tr": "Aynı harita eklentiyle"
+  },
+  "summary": {
+    "en": "The location map of the last lesson, this time with GeoRehber Location Map. The two times are compared at the end.",
+    "tr": "Önceki dersteki lokasyon haritası, bu kez GeoRehber Location Map ile. Sonunda iki süre karşılaştırılır."
+  },
+  "video": "",
+  "files": [
+    "region",
+    "districts",
+    "countries"
+  ],
+  "setup": [
+    {
+      "layer": "countries",
+      "color": "#E9E4D8",
+      "label": "country",
+      "size": 9,
+      "hidden": true,
+      "only": "turkiye"
+    },
+    {
+      "layer": "region",
+      "raster": true,
+      "active": true,
+      "classes": [
+        [
+          200,
+          "#7FB37A",
+          "0 - 200 m"
+        ],
+        [
+          500,
+          "#C5D89B",
+          "200 - 500 m"
+        ],
+        [
+          1000,
+          "#F1E3A9",
+          "500 - 1000 m"
+        ],
+        [
+          1500,
+          "#D3A56C",
+          "1000 - 1500 m"
+        ],
+        [
+          3000,
+          "#9C6644",
+          "> 1500 m"
+        ]
+      ],
+      "name": {
+        "en": "Elevation",
+        "tr": "Yükseklik"
+      }
+    },
+    {
+      "layer": "districts",
+      "line": "#3B2F2F",
+      "label": "name",
+      "size": 10,
+      "name": {
+        "en": "Districts",
+        "tr": "İlçeler"
+      },
+      "zoom": "\"{word:name}\" = '{word:odemis}'"
+    }
+  ],
+  "words": {
+    "region": {
+      "en": "region",
+      "tr": "bolge"
+    },
+    "districts": {
+      "en": "districts",
+      "tr": "ilceler"
+    },
+    "countries": {
+      "en": "countries",
+      "tr": "ulkeler"
+    },
+    "name": {
+      "en": "name",
+      "tr": "ad"
+    },
+    "country": {
+      "en": "name",
+      "tr": "ad"
+    },
+    "odemis": {
+      "en": "Ödemiş",
+      "tr": "Ödemiş"
+    },
+    "turkiye": {
+      "en": "Türkiye",
+      "tr": "Türkiye"
+    },
+    "kiraz": {
+      "en": "Kiraz",
+      "tr": "Kiraz"
+    }
+  },
+  "steps": [
+    {
+      "section": {
+        "en": "Plugin",
+        "tr": "Eklenti"
+      },
+      "title": {
+        "en": "The question",
+        "tr": "Soru"
+      },
+      "text": {
+        "en": "In the last lesson every part of the location map was placed by hand.\n\nTime spent by hand: {time:make-a-location-map}\n\nA report may need ten such maps, one for each district. This lesson makes the same kind of map with a plugin and measures the time again.",
+        "tr": "Önceki derste lokasyon haritasının her parçası elle yerleştirildi.\n\nElle geçen süre: {time:make-a-location-map}\n\nBir raporda böyle on harita gerekebilir, her ilçe için bir tane. Bu derste aynı türden bir harita eklentiyle hazırlanıp süre yeniden ölçülecek."
+      },
+      "targets": [
+        {
+          "type": "area",
+          "name": "canvas"
+        }
+      ],
+      "check": {
+        "type": "read"
+      }
+    },
+    {
+      "title": {
+        "en": "Install the plugin",
+        "tr": "Eklentiyi kurma"
+      },
+      "text": {
+        "en": "**GeoRehber Location Map** builds a location map page from an elevation layer and a polygon layer.\n\nSearch, select, install, as in the first lesson. To go on without it, close the window and skip this step.",
+        "tr": "**GeoRehber Location Map**, bir yükseklik katmanı ile bir poligon katmanından lokasyon haritası sayfası hazırlar.\n\nİlk dersteki gibi aranır, seçilir, yüklenir. Kurmadan devam etmek için pencere kapatılıp bu adım atlanır."
+      },
+      "hint": {
+        "en": "Top of the window: search box. List in the middle: GeoRehber Location Map. Bottom right: install button. If the list stays empty, check the internet connection.",
+        "tr": "Pencerenin üstünde arama kutusu, ortasında listede GeoRehber Location Map, sağ altında yükleme düğmesi. Liste boş kalıyorsa internet bağlantısına bakılır."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "widget": "leFilter",
+          "until": "georehber",
+          "note": {
+            "en": "Type **GeoRehber** in this box.",
+            "tr": "Bu kutuya **GeoRehber** yazılır."
+          }
+        },
+        {
+          "type": "plugin",
+          "text": "GeoRehber Location Map",
+          "note": {
+            "en": "Click this name in the list.",
+            "tr": "Listede bu ada tıklanır."
+          }
+        },
+        {
+          "type": "dialog",
+          "widget": "buttonInstall",
+          "note": {
+            "en": "Press the install button. It takes a few seconds.",
+            "tr": "Yükleme düğmesine basılır. Birkaç saniye sürer."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "mActionManagePlugins"
+        }
+      ],
+      "check": {
+        "type": "plugin_installed",
+        "package": "georehber_location_map"
+      }
+    },
+    {
+      "title": {
+        "en": "Close the window",
+        "tr": "Pencereyi kapatma"
+      },
+      "text": {
+        "en": "The plugin is ready. Close the plugin window.",
+        "tr": "Eklenti hazır. Eklenti penceresi kapatılır."
+      },
+      "hint": {
+        "en": "The close button is at the bottom of the window.",
+        "tr": "Kapatma düğmesi pencerenin altında."
+      },
+      "targets": [
+        {
+          "type": "dialog",
+          "widget": "close",
+          "note": {
+            "en": "Close the window with this button.",
+            "tr": "Pencere bu düğmeyle kapatılır."
+          }
+        }
+      ],
+      "check": {
+        "type": "plugins_open",
+        "visible": false
+      },
+      "needs": "georehber_location_map"
+    },
+    {
+      "section": {
+        "en": "The map",
+        "tr": "Harita"
+      },
+      "title": {
+        "en": "Open it",
+        "tr": "Açma"
+      },
+      "text": {
+        "en": "Open the plugin from the framed line in the **GeoRehber** menu. The clock starts now.",
+        "tr": "Eklenti **GeoRehber** menüsündeki çerçeveli satırdan açılır. Süre şimdi başlıyor."
+      },
+      "hint": {
+        "en": "The GeoRehber menu is in the menu bar at the top.",
+        "tr": "GeoRehber menüsü üstteki menü çubuğundadır."
+      },
+      "targets": [
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_dialog",
+        "package": "georehber_location_map"
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "Check the layers",
+        "tr": "Katmanlara bakma"
+      },
+      "text": {
+        "en": "The plugin needs two layers: **Elevation** as DEM and **Districts** as polygons. It fills in what it finds in the project, but as with every tool, the input is checked first.",
+        "tr": "Eklenti iki katman ister: DEM olarak **Yükseklik**, poligon olarak **İlçeler**. Projede bulduğunu kendisi doldurur, yine de her araçta olduğu gibi önce girdiye bakılır."
+      },
+      "hint": {
+        "en": "The two lists at the top left of the plugin window. The framed one has to change.",
+        "tr": "Eklenti penceresinin sol üstündeki iki liste. Çerçeveli olan değiştirilir."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "dem_combo",
+          "layer": "region",
+          "note": {
+            "en": "Choose **Elevation** in this list.",
+            "tr": "Bu listeden **Yükseklik** seçilir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "poly_combo",
+          "layer": "districts",
+          "note": {
+            "en": "Choose **Districts** in this list.",
+            "tr": "Bu listeden **İlçeler** seçilir."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_input",
+        "package": "georehber_location_map",
+        "raster": "region",
+        "polygons": "districts"
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "Tick the district",
+        "tr": "İlçeyi işaretleme"
+      },
+      "text": {
+        "en": "Tick **{word:odemis}** in the list. If several districts are ticked, a separate map is made for each.",
+        "tr": "Listede **{word:odemis}** kutusu işaretlenir. Birden çok ilçe işaretlenirse her biri için ayrı harita hazırlanır."
+      },
+      "hint": {
+        "en": "Only Ödemiş should be ticked. Typing in the search box above the list shortens it.",
+        "tr": "Yalnızca Ödemiş işaretli olmalı. Listenin üstündeki arama kutusuna yazılınca liste kısalır."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "area_list",
+          "note": {
+            "en": "Tick the box of **{word:odemis}** in this list.",
+            "tr": "Bu listede **{word:odemis}** kutusu işaretlenir."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_area",
+        "package": "georehber_location_map",
+        "word": "odemis"
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "The title",
+        "tr": "Başlık"
+      },
+      "text": {
+        "en": "The plugin wrote a title by itself. It does not say which province the district is in. The title is changed to:\n\n`Ödemiş, İzmir`\n\nThe name of the person who made the map can be written under **Prepared by**. It may stay empty.",
+        "tr": "Eklenti başlığı kendisi yazdı, ama ilçenin hangi ilde olduğu belli değil. Başlık şöyle değiştirilir:\n\n`Ödemiş, İzmir`\n\n**Hazırlayan** kutusuna haritayı yapanın adı yazılabilir, boş da kalabilir."
+      },
+      "hint": {
+        "en": "The title box is the first one in the second section.",
+        "tr": "Başlık kutusu, ikinci bölümün ilk kutusu."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "title_edit",
+          "want": [
+            "odemis",
+            "izmir"
+          ],
+          "note": {
+            "en": "Write **Ödemiş, İzmir** in this box.",
+            "tr": "Bu kutuya **Ödemiş, İzmir** yazılır."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_set",
+        "package": "georehber_location_map",
+        "values": {
+          "title_edit": [
+            "odemis",
+            "izmir"
+          ]
+        },
+        "settle": true
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "Page, colours, classes",
+        "tr": "Sayfa, renk, sınıf"
+      },
+      "text": {
+        "en": "**Page:** A4 landscape, the usual size in a report\n**Colours:** classic, green for low and brown for high. For readers with colour blindness or for black and white printing there are two others\n**Classes:** set to **6**. More classes show more detail, too many are hard to tell apart",
+        "tr": "**Sayfa:** A4 yatay, raporlarda en sık kullanılan boy\n**Renkler:** klasik, alçak yerler yeşil, yüksek yerler kahverengi. Renk körlüğü ve siyah beyaz baskı için iki seçenek daha var\n**Sınıf sayısı:** **6** yapılır. Sınıf arttıkça ayrıntı artar, çok olunca renkler ayırt edilemez"
+      },
+      "hint": {
+        "en": "The frame shows the setting that is not right yet.",
+        "tr": "Çerçeve, henüz doğru olmayan ayarı gösterir."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "page_combo",
+          "want": "a4l",
+          "note": {
+            "en": "Choose A4 landscape.",
+            "tr": "A4 yatay seçilir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "palette_combo",
+          "want": "classic",
+          "note": {
+            "en": "Choose the classic colours.",
+            "tr": "Klasik yükselti seçilir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "classes_spin",
+          "want": 6,
+          "note": {
+            "en": "Set the number of classes to **6**.",
+            "tr": "Sınıf sayısı **6** yapılır."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_set",
+        "package": "georehber_location_map",
+        "values": {
+          "page_combo": "a4l",
+          "palette_combo": "classic",
+          "classes_spin": 6
+        }
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "What the page shows",
+        "tr": "Sayfada görünecekler"
+      },
+      "text": {
+        "en": "All boxes are ticked:\n\n**Area facts:** size, lowest and highest elevation\n**Neighbouring areas:** the districts around, in pale colours\n**Coordinate grid:** latitude and longitude at the edges\n**Outer frame:** a line around the page\n**GeoRehber signature:** a small logo in the corner. It is off at first, tick it to see where it goes",
+        "tr": "Bütün kutular işaretlenir:\n\n**Alan bilgisi:** yüzölçümü, en düşük ve en yüksek yer\n**Komşu alanlar:** çevredeki ilçeler, soluk renkte\n**Koordinat ızgarası:** kenarlarda enlem ve boylam\n**Dış çerçeve:** sayfanın çevresinde çizgi\n**GeoRehber imzası:** köşede küçük logo. Başta kapalıdır, nereye geldiğini görmek için işaretlenir"
+      },
+      "hint": {
+        "en": "The boxes are at the end of the second section.",
+        "tr": "Kutular ikinci bölümün sonunda."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "info_check",
+          "want": true,
+          "note": {
+            "en": "Tick it: size and elevations are written on the page.",
+            "tr": "İşaretlenir: yüzölçümü ve yükseklikler sayfaya yazılır."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "neighbor_check",
+          "want": true,
+          "note": {
+            "en": "Tick it: the districts around are shown.",
+            "tr": "İşaretlenir: çevredeki ilçeler görünür."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "grid_check",
+          "want": true,
+          "note": {
+            "en": "Tick it: latitude and longitude at the edges.",
+            "tr": "İşaretlenir: kenarlarda enlem ve boylam yazar."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "frame_check",
+          "want": true,
+          "note": {
+            "en": "Tick it: a line around the page.",
+            "tr": "İşaretlenir: sayfanın çevresine çizgi gelir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "sign_check",
+          "want": true,
+          "note": {
+            "en": "Tick it: a small GeoRehber logo in the corner of the page.",
+            "tr": "İşaretlenir: sayfanın köşesine küçük GeoRehber logosu gelir."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_set",
+        "package": "georehber_location_map",
+        "values": {
+          "info_check": true,
+          "neighbor_check": true,
+          "grid_check": true,
+          "frame_check": true,
+          "sign_check": true
+        }
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "Where to save",
+        "tr": "Kayıt yeri"
+      },
+      "text": {
+        "en": "The files need a **folder**. The button with three dots opens the folder window.\n\nThen **Export** is set to **PDF**, so the page is also saved as a file.",
+        "tr": "Dosyalar için bir **klasör** gerekir. Üç nokta olan düğme klasör penceresini açar.\n\nSonra **Dışa aktar** listesinden **PDF** seçilir, böylece sayfa dosya olarak da kaydedilir."
+      },
+      "hint": {
+        "en": "Both are in the third section.",
+        "tr": "İkisi de üçüncü bölümde."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "out_widget",
+          "want": true,
+          "note": {
+            "en": "Press the button with three dots and choose a folder.",
+            "tr": "Üç nokta olan düğmeye basılıp klasör seçilir."
+          }
+        },
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "export_combo",
+          "want": "pdf",
+          "note": {
+            "en": "Choose **PDF** in this list.",
+            "tr": "Bu listeden **PDF** seçilir."
+          }
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "plugin_set",
+        "package": "georehber_location_map",
+        "values": {
+          "out_widget": true,
+          "export_combo": "pdf"
+        }
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "Run it",
+        "tr": "Çalıştırma"
+      },
+      "text": {
+        "en": "All settings are ready. Press the framed **Run** button at the bottom.\n\nThe plugin calculates for a few seconds and the finished page opens by itself.",
+        "tr": "Bütün ayarlar tamam. Alttaki çerçeveli **Çalıştır** düğmesine basılır.\n\nEklenti birkaç saniye hesap yapar, biten sayfa kendiliğinden açılır."
+      },
+      "hint": {
+        "en": "The button is at the bottom of the plugin window.",
+        "tr": "Düğme eklenti penceresinin altında."
+      },
+      "targets": [
+        {
+          "type": "plugin_part",
+          "package": "georehber_location_map",
+          "attr": "run_button"
+        },
+        {
+          "type": "menu",
+          "item": "GeoRehberLocationMapAction"
+        }
+      ],
+      "check": {
+        "type": "layout_open"
+      },
+      "timed": true,
+      "needs": "georehber_location_map"
+    },
+    {
+      "section": {
+        "en": "Comparing",
+        "tr": "Karşılaştırma"
+      },
+      "title": {
+        "en": "The two times",
+        "tr": "İki süre"
+      },
+      "text": {
+        "en": "By hand: {time:make-a-location-map}\nWith the plugin: {time:same-map-with-a-plugin}, including the time spent reading about the settings\n\nThe page has a title, legend, scale, north arrow, coordinate grid, locator map and data source. The elevations are also shaded, as with the hillshade of lesson 5.",
+        "tr": "Elle: {time:make-a-location-map}\nEklentiyle: {time:same-map-with-a-plugin}, ayarların açıklamasını okuma süresiyle birlikte\n\nSayfada başlık, lejant, ölçek, kuzey oku, koordinat ızgarası, konum haritası ve veri kaynağı var. Yükseklikler ayrıca 5. dersteki kabartma gibi gölgelendirilmiş."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      },
+      "window": "layout",
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "Other limits",
+        "tr": "Başka sınırlar"
+      },
+      "text": {
+        "en": "In the hand-made map the classes ended at 200, 500, 1000 and 1500 metres. The limits in this legend are different. Why?",
+        "tr": "Elle hazırlanan haritada sınıflar 200, 500, 1000 ve 1500 metrede bitiyordu. Bu lejanttaki sınırlar farklı. Neden?"
+      },
+      "hint": {
+        "en": "Lesson 3 showed several ways to form classes.",
+        "tr": "3. derste sınıf oluşturmanın birkaç yolu görülmüştü."
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "The plugin uses other elevations",
+            "tr": "Eklenti başka yükseklikler kullanıyor",
+            "why": {
+              "en": "It reads the same layer.",
+              "tr": "Aynı katmanı okuyor."
+            }
+          },
+          {
+            "en": "It forms the classes from the values of this district",
+            "tr": "Sınıfları bu ilçenin değerlerine göre oluşturuyor"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. It looks for natural breaks in the values of the chosen area, so all classes are used. To compare several maps, the same limits are needed on all of them. The plugin has a setting for that.",
+          "tr": "Doğru. Seçilen alanın değerlerindeki doğal kırılmaları arar, böylece bütün sınıflar kullanılır. Birkaç harita karşılaştırılacaksa hepsinde aynı sınırlar gerekir. Eklentide bunun ayarı vardır."
+        }
+      },
+      "window": "layout",
+      "needs": "georehber_location_map"
+    },
+    {
+      "title": {
+        "en": "What is left to do?",
+        "tr": "Geriye ne kaldı?"
+      },
+      "text": {
+        "en": "The page is ready. What does it still need?",
+        "tr": "Sayfa hazır. Hâlâ neye ihtiyacı var?"
+      },
+      "hint": {
+        "en": "Who is responsible for a map with a wrong title?",
+        "tr": "Başlığı yanlış olan bir haritadan kim sorumludur?"
+      },
+      "targets": [],
+      "check": {
+        "type": "choice",
+        "options": [
+          {
+            "en": "Nothing, it can be shared as it is",
+            "tr": "Hiçbir şeye, olduğu gibi paylaşılabilir",
+            "why": {
+              "en": "The plugin does not know whether the right layer was chosen or what the map is for.",
+              "tr": "Eklenti doğru katmanın seçilip seçilmediğini ve haritanın ne için olduğunu bilmez."
+            }
+          },
+          {
+            "en": "A check by someone who knows what belongs on the page",
+            "tr": "Sayfada ne olması gerektiğini bilen birinin kontrolüne"
+          }
+        ],
+        "answer": 1,
+        "explain": {
+          "en": "Right. That is why the map was made by hand first. Every item here is an ordinary page item: it can be clicked, moved and changed as in lesson 6.\n\nOne example: the data line at the bottom shows the layer name. The real sources, Copernicus DEM GLO-30 and OpenStreetMap, are written there by hand before sharing.",
+          "tr": "Doğru. Harita bu yüzden önce elle hazırlandı. Buradaki her öğe sıradan bir sayfa öğesidir: 6. dersteki gibi tıklanır, taşınır, değiştirilir.\n\nBir örnek: alttaki veri satırında katmanın adı yazıyor. Paylaşmadan önce oraya gerçek kaynaklar elle yazılır: Copernicus DEM GLO-30 ve OpenStreetMap."
+        }
+      },
+      "window": "layout",
+      "needs": "georehber_location_map"
+    },
+    {
+      "section": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "title": {
+        "en": "On your own",
+        "tr": "Kendi başına"
+      },
+      "text": {
+        "en": "There is no frame this time.\n\nMake the same map for the neighbouring district **{word:kiraz}**. The settings are remembered, so only the district and the title change. Watch how long it takes now.",
+        "tr": "Bu kez çerçeve yok.\n\nAynı harita komşu ilçe **{word:kiraz}** için hazırlanır. Ayarlar hatırlanır, yalnızca ilçe ve başlık değişir. Bu kez ne kadar sürdüğüne bakılır."
+      },
+      "hint": {
+        "en": "Open the plugin again, untick Ödemiş, tick Kiraz, write **Kiraz, İzmir** as the title and run it. The step is done when the title is right too.",
+        "tr": "Eklenti yeniden açılır, Ödemiş'in işareti kaldırılır, Kiraz işaretlenir, başlığa **Kiraz, İzmir** yazılır, çalıştırılır. Adım, başlık da doğruysa tamamlanır."
+      },
+      "targets": [],
+      "check": {
+        "type": "layout_named",
+        "word": "kiraz"
+      },
+      "needs": "georehber_location_map"
+    },
+    {
+      "section": {
+        "en": "Summary",
+        "tr": "Özet"
+      },
+      "title": {
+        "en": "What to remember",
+        "tr": "Akılda kalacaklar"
+      },
+      "text": {
+        "en": "**By hand:** for a single special page, and to learn what belongs on a map\n**With a plugin:** for the same kind of map again and again\n**Input:** checked every time, by hand or with a plugin\n**Result:** checked before it is shared\n\nThis was the last lesson. From here on, the best practice is a question of one's own: a map of a place that matters to you.",
+        "tr": "**Elle:** tek ve özel bir sayfa için, bir de haritada ne olması gerektiğini öğrenmek için\n**Eklentiyle:** aynı türden harita tekrar tekrar gerektiğinde\n**Girdi:** elle de eklentiyle de her seferinde bakılır\n**Sonuç:** paylaşılmadan önce kontrol edilir\n\nBu son dersti. Bundan sonraki en iyi alıştırma, merak edilen bir yerin haritasını yapmak."
+      },
+      "targets": [],
+      "check": {
+        "type": "read"
+      }
+    }
+  ]
+}
